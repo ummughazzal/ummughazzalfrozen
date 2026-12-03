@@ -17,8 +17,55 @@ const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',m
 function msg(id,t,bad=false){$(id).textContent=t;$(id).className='text-sm mt-3 '+(bad?'text-red-600':'text-emerald-700')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 if(configured){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);$('configNotice').classList.add('hide')}else{msg('loginMessage','Isi konfigurasi Supabase di bagian akhir file admin.html.',true);$('loginForm').querySelector('button').disabled=true}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;msg('loginMessage','Memeriksa akun...');const identity=$('loginEmail').value.trim();const credentials=identity.includes('@')?{email:identity,password:$('loginPassword').value}:{phone:identity,password:$('loginPassword').value};const {data,error}=await db.auth.signInWithPassword(credentials);if(error){msg('loginMessage',error.message,true);return}await verifyAdmin(data.user)});
-async function verifyAdmin(user){const {data,error}=await db.from('profiles').select('role,full_name').eq('id',user.id).single();if(error||data?.role!=='admin'){await db.auth.signOut();msg('loginMessage','Akun ini belum memiliki role admin. Periksa tabel public.profiles.',true);return}$('loginPanel').classList.add('hide');$('dashboard').classList.remove('hide');$('adminIdentity').textContent='Login sebagai '+(data.full_name||user.email||'Admin');await Promise.all([loadCategories(),loadProducts()])}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault(); if(!db)return;
+  const button=$('loginForm').querySelector('button[type=submit]');
+  button.disabled=true; msg('loginMessage','Memeriksa akun...');
+  try {
+    const identity=$('loginEmail').value.trim();
+    const credentials=identity.includes('@')?{email:identity,password:$('loginPassword').value}:{phone:identity,password:$('loginPassword').value};
+    const {data,error}=await db.auth.signInWithPassword(credentials);
+    if(error){msg('loginMessage','Login Supabase gagal: '+error.message,true);return;}
+    await verifyAdmin(data.user);
+  } catch(err) {
+    msg('loginMessage','Terjadi kesalahan: '+(err.message||String(err)),true);
+  } finally { button.disabled=false; }
+});
+async function verifyAdmin(user){
+  // Tampilkan UUID yang sedang login agar dapat dicocokkan dengan auth.users.
+  msg('loginMessage','Login berhasil. Memeriksa profil admin...');
+  let result;
+  try {
+    result = await db.from('profiles')
+      .select('role,full_name')
+      .eq('id', user.id)
+      .maybeSingle();
+  } catch (err) {
+    await db.auth.signOut();
+    msg('loginMessage','Tidak dapat menghubungi tabel profiles: '+(err.message||String(err)),true);
+    return;
+  }
+  const {data,error} = result;
+  if(error){
+    await db.auth.signOut();
+    msg('loginMessage','Gagal membaca public.profiles: '+error.message+' (kode '+(error.code||'tanpa kode')+'). UUID login: '+user.id,true);
+    return;
+  }
+  if(!data){
+    await db.auth.signOut();
+    msg('loginMessage','Profil tidak ditemukan untuk UUID login: '+user.id+'. Pastikan public.profiles.id sama dengan auth.users.id.',true);
+    return;
+  }
+  if(data.role !== 'admin'){
+    await db.auth.signOut();
+    msg('loginMessage','Role profil adalah '+(data.role||'kosong')+', bukan admin. UUID login: '+user.id,true);
+    return;
+  }
+  $('loginPanel').classList.add('hide');
+  $('dashboard').classList.remove('hide');
+  $('adminIdentity').textContent='Login sebagai '+(data.full_name||user.email||'Admin');
+  await Promise.all([loadCategories(),loadProducts()]);
+}
 async function restore(){if(!db)return;const {data}=await db.auth.getSession();if(data.session)await verifyAdmin(data.session.user)}restore();
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();$('dashboard').classList.add('hide');$('loginPanel').classList.remove('hide');$('loginPassword').value=''};
 async function loadCategories(){const {data,error}=await db.from('categories').select('id,name').order('sort_order');if(error){msg('formMessage','Gagal memuat kategori: '+error.message,true);return}$('category').innerHTML='<option value="">Tanpa kategori</option>'+(data||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}
