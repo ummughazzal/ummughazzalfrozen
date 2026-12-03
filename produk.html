@@ -7,6 +7,7 @@
   <meta name="description" content="UMMU GHAZZAL FROZENFOOD — Solusi Praktis Dapur Bunda. Frozen food pilihan untuk keluarga di Makassar." />
   <title>Produk | UMMU GHAZZAL FROZENFOOD</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -287,193 +288,168 @@
   </footer>
 
   <script>
-    // Data katalog sementara. Nantinya dapat diganti dengan data langsung dari Supabase.
-    const products = [
-      { name: 'Nugget Ayam Homemade', price: 28000, desc: 'Pilihan praktis untuk lauk dan bekal keluarga.', category: 'Nugget', image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80', alt: 'Nugget ayam' },
-      { name: 'Dimsum Ayam Udang', price: 30000, desc: 'Camilan lembut yang nikmat dikukus atau digoreng.', category: 'Dimsum', image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80', alt: 'Dimsum' },
-      { name: 'Risol May', price: 25000, desc: 'Camilan gurih untuk teman santai bersama keluarga.', category: 'Camilan', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80', alt: 'Risol' },
-      { name: 'Sosis Sapi Premium', price: 32000, desc: 'Mudah diolah menjadi menu sarapan atau bekal.', category: 'Sosis', image: 'https://images.unsplash.com/photo-1585325701956-60dd9c8553bc?auto=format&fit=crop&w=800&q=80', alt: 'Sosis' },
-      { name: 'Bakso Ikan', price: 27000, desc: 'Cocok untuk sup, steamboat, dan aneka masakan.', category: 'Bakso', image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80', alt: 'Bakso' },
-      { name: 'Kentang Goreng', price: 22000, desc: 'Favorit segala usia, nikmat disantap kapan saja.', category: 'Camilan', image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80', alt: 'Kentang goreng' }
-    ];
-
+    // Katalog langsung dari Supabase: sumber data yang sama dengan dashboard admin.
+    const SUPABASE_URL = "https://popwnngbxfawfvvwrmws.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_r85hPGd5PZI3mC5nM8P9bA_3SpsY27a";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const whatsappNumber = '6285161615329';
-    const rupiah = value => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
+    const rupiah = value => new Intl.NumberFormat('id-ID', { style:'currency', currency:'IDR', maximumFractionDigits:0 }).format(Number(value || 0));
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    let products = [];
     let activeCategory = 'Semua';
     let searchTerm = '';
+    let cart = {};
+    try { cart = JSON.parse(localStorage.getItem('ummuGhazzalCart') || '{}') || {}; } catch { cart = {}; }
 
-    function renderProducts() {
-      let visibleProducts = products.filter(product => {
-        const matchesCategory = activeCategory === 'Semua' || product.category === activeCategory;
-        const haystack = `${product.name} ${product.desc} ${product.category}`.toLowerCase();
-        return matchesCategory && haystack.includes(searchTerm.toLowerCase());
-      });
-      const sort = document.getElementById('productSort')?.value || 'featured';
-      if (sort === 'low') visibleProducts.sort((a,b) => a.price - b.price);
-      if (sort === 'high') visibleProducts.sort((a,b) => b.price - a.price);
-      if (sort === 'name') visibleProducts.sort((a,b) => a.name.localeCompare(b.name, 'id'));
+    function saveCart() { localStorage.setItem('ummuGhazzalCart', JSON.stringify(cart)); }
+    function categoryName(product) { return product.categories?.name || 'Tanpa kategori'; }
 
-      document.getElementById('productResultCount').textContent = `${visibleProducts.length} produk ditemukan`;
-      document.getElementById('productGrid').innerHTML = visibleProducts.length ? visibleProducts.map(product => `
-        <article class="market-card overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm">
-          <div class="relative aspect-square overflow-hidden bg-burgundy-50">
-            <img src="${product.image}" alt="${product.alt}" loading="lazy" class="h-full w-full object-cover"/>
-            <span class="absolute left-2 top-2 rounded bg-burgundy-500 px-2 py-1 text-[10px] font-extrabold text-white">${product.category}</span>
-          </div>
-          <div class="p-3 sm:p-4">
-            <h3 class="line-clamp-2 min-h-10 text-xs font-bold leading-5 text-slate-800 sm:text-sm">${product.name}</h3>
-            <p class="mt-2 text-base font-extrabold text-brand-600 sm:text-lg">${rupiah(product.price)}</p>
-            <p class="line-clamp-2 mt-1 min-h-9 text-[11px] leading-4 text-slate-500 sm:text-xs">${product.desc}</p>
-            <div class="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-              <span class="text-[10px] font-medium text-slate-400">UMMU GHAZZAL</span>
-              <button type="button" onclick="addToCart('${product.name.replace(/'/g, "\\'")}')" class="rounded-lg bg-brand-500 px-3 py-2 text-[11px] font-extrabold text-white hover:bg-brand-600 sm:text-xs">+ Keranjang</button>
-            </div>
-          </div>
-        </article>`).join('') : '<div class="col-span-full rounded-xl bg-white p-10 text-center text-sm text-slate-500">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>';
+    async function loadCatalog() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '<div class="col-span-full rounded-xl bg-white p-8 text-center text-sm text-slate-500">Menghubungkan katalog...</div>';
+      const [categoryResult, productResult] = await Promise.all([
+        supabaseClient.from('categories').select('id,name').eq('is_active', true).order('sort_order'),
+        supabaseClient.from('products').select('id,name,description,price,reseller_price,stock,unit,image_url,is_featured,category_id,categories(name)').eq('is_active', true).order('is_featured', {ascending:false}).order('name')
+      ]);
+      if (productResult.error) {
+        grid.innerHTML = `<div class="col-span-full rounded-xl bg-white p-8 text-center text-sm text-red-600">Katalog gagal dimuat: ${escapeHtml(productResult.error.message)}. Periksa izin SELECT tabel products.</div>`;
+        document.getElementById('productResultCount').textContent = 'Katalog belum tersedia';
+        return;
+      }
+      products = productResult.data || [];
+      if (categoryResult.error) {
+        console.warn('Kategori tidak dapat dimuat:', categoryResult.error.message);
+      } else {
+        const categories = categoryResult.data || [];
+        document.getElementById('categoryFilters').innerHTML = [
+          '<button type="button" class="market-chip active rounded-full px-4 py-2 text-xs font-bold" data-category="Semua">Semua</button>',
+          ...categories.map(c => `<button type="button" class="market-chip rounded-full px-4 py-2 text-xs font-bold" data-category="${escapeHtml(c.name)}">${escapeHtml(c.name)}</button>`)
+        ].join('');
+      }
+      // Buang item keranjang lama yang sudah tidak ada/aktif lagi.
+      Object.keys(cart).forEach(id => { if (!products.some(p => p.id === id)) delete cart[id]; });
+      saveCart();
+      renderProducts();
+      updateCartDisplay();
     }
 
+    function renderProducts() {
+      const sort = document.getElementById('productSort')?.value || 'featured';
+      let visible = products.filter(p => {
+        const cat = categoryName(p);
+        const matchesCategory = activeCategory === 'Semua' || cat === activeCategory;
+        const haystack = `${p.name} ${p.description || ''} ${cat}`.toLowerCase();
+        return matchesCategory && haystack.includes(searchTerm.toLowerCase());
+      });
+      if (sort === 'low') visible.sort((a,b) => Number(a.price)-Number(b.price));
+      if (sort === 'high') visible.sort((a,b) => Number(b.price)-Number(a.price));
+      if (sort === 'name') visible.sort((a,b) => a.name.localeCompare(b.name,'id'));
+      if (sort === 'featured') visible.sort((a,b) => Number(b.is_featured)-Number(a.is_featured));
+      document.getElementById('productResultCount').textContent = `${visible.length} produk ditemukan`;
+      document.getElementById('productGrid').innerHTML = visible.length ? visible.map(p => `
+        <article class="market-card overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm">
+          <div class="relative aspect-square overflow-hidden bg-burgundy-50">
+            <img src="${escapeHtml(p.image_url || 'https://placehold.co/600x600/fce7f3/4c0519?text=UMMU+GHAZZAL')}" alt="${escapeHtml(p.name)}" loading="lazy" class="h-full w-full object-cover"/>
+            <span class="absolute left-2 top-2 rounded bg-burgundy-500 px-2 py-1 text-[10px] font-extrabold text-white">${escapeHtml(categoryName(p))}</span>
+            ${p.is_featured ? '<span class="absolute right-2 top-2 rounded bg-amber-400 px-2 py-1 text-[10px] font-extrabold text-amber-950">Unggulan</span>' : ''}
+          </div>
+          <div class="p-3 sm:p-4">
+            <h3 class="line-clamp-2 min-h-10 text-xs font-bold leading-5 text-slate-800 sm:text-sm">${escapeHtml(p.name)}</h3>
+            <p class="mt-2 text-base font-extrabold text-brand-600 sm:text-lg">${rupiah(p.price)}</p>
+            <p class="mt-0.5 text-[11px] font-semibold text-slate-500">Harga satuan · ${escapeHtml(p.unit || 'pcs')}</p>
+            ${p.reseller_price !== null && p.reseller_price !== undefined ? `<p class="mt-1 text-xs font-bold text-emerald-700">Harga reseller: ${rupiah(p.reseller_price)}</p>` : ''}
+            <p class="line-clamp-2 mt-2 min-h-9 text-[11px] leading-4 text-slate-500 sm:text-xs">${escapeHtml(p.description || '')}</p>
+            <div class="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              <span class="text-[10px] font-medium text-slate-400">Stok: ${Number(p.stock || 0)} ${escapeHtml(p.unit || 'pcs')}</span>
+              <button type="button" data-add="${p.id}" ${Number(p.stock || 0) <= 0 ? 'disabled' : ''} class="rounded-lg bg-brand-500 px-3 py-2 text-[11px] font-extrabold text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-40 sm:text-xs">${Number(p.stock || 0) <= 0 ? 'Stok habis' : '+ Keranjang'}</button>
+            </div>
+          </div>
+        </article>`).join('') : '<div class="col-span-full rounded-xl bg-white p-10 text-center text-sm text-slate-500">Belum ada produk aktif yang cocok. Silakan cek kembali nanti.</div>';
+    }
+
+    document.getElementById('productGrid').addEventListener('click', event => {
+      const button = event.target.closest('[data-add]');
+      if (button) addToCart(button.dataset.add);
+    });
     document.getElementById('marketSearchForm').addEventListener('submit', event => {
-      event.preventDefault();
-      searchTerm = document.getElementById('productSearch').value.trim();
-      renderProducts();
-      document.getElementById('produk').scrollIntoView({ behavior: 'smooth' });
+      event.preventDefault(); searchTerm = document.getElementById('productSearch').value.trim(); renderProducts();
+      document.getElementById('produk').scrollIntoView({behavior:'smooth'});
     });
-    document.getElementById('productSearch').addEventListener('input', event => {
-      searchTerm = event.target.value.trim();
-      renderProducts();
-    });
+    document.getElementById('productSearch').addEventListener('input', event => { searchTerm = event.target.value.trim(); renderProducts(); });
     document.getElementById('productSort').addEventListener('change', renderProducts);
     document.getElementById('categoryFilters').addEventListener('click', event => {
-      const button = event.target.closest('[data-category]');
-      if (!button) return;
+      const button = event.target.closest('[data-category]'); if (!button) return;
       activeCategory = button.dataset.category;
       document.querySelectorAll('#categoryFilters [data-category]').forEach(chip => chip.classList.toggle('active', chip === button));
       renderProducts();
     });
-    renderProducts();
 
-    // Keranjang belanja tahap pertama: konfirmasi pesanan melalui WhatsApp.
-    const cart = JSON.parse(localStorage.getItem('ummuGhazzalCart') || '{}');
-    function saveCart() {
-      localStorage.setItem('ummuGhazzalCart', JSON.stringify(cart));
-    }
-    function addToCart(productName) {
-      const product = products.find(item => item.name === productName);
-      if (!product) return;
-      cart[productName] = (cart[productName] || 0) + 1;
-      saveCart();
-      updateCartDisplay();
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product || Number(product.stock || 0) <= Number(cart[productId] || 0)) {
+        alert('Jumlah yang dipilih melebihi stok tersedia.'); return;
+      }
+      cart[productId] = (cart[productId] || 0) + 1; saveCart(); updateCartDisplay();
       const button = document.getElementById('cartButton');
-      button.classList.add('ring-4', 'ring-burgundy-200');
-      setTimeout(() => button.classList.remove('ring-4', 'ring-burgundy-200'), 500);
+      button.classList.add('ring-4','ring-burgundy-200');
+      setTimeout(() => button.classList.remove('ring-4','ring-burgundy-200'),500);
     }
-
+    function changeCartQty(productId, change) {
+      const product = products.find(p => p.id === productId);
+      const next = (cart[productId] || 0) + change;
+      if (next <= 0) delete cart[productId];
+      else if (product && next <= Number(product.stock || 0)) cart[productId] = next;
+      else { alert('Jumlah melebihi stok tersedia.'); return; }
+      saveCart(); updateCartDisplay();
+    }
     function updateCartDisplay() {
-      const count = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+      const count = Object.values(cart).reduce((sum, qty) => sum + Number(qty || 0), 0);
       document.getElementById('cartCount').textContent = count;
-      const items = products.filter(product => cart[product.name]);
-      document.getElementById('checkoutItems').innerHTML = items.length
-        ? items.map(product => `
-          <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3">
-            <div class="min-w-0">
-              <p class="font-bold text-slate-800">${product.name}</p>
-              <p class="text-sm text-slate-500">${rupiah(product.price)} × ${cart[product.name]}</p>
-            </div>
-            <div class="flex shrink-0 items-center gap-2">
-              <button type="button" onclick="changeCartQty('${product.name.replace(/'/g, "\\'")}', -1)" class="grid h-8 w-8 place-items-center rounded-lg border bg-white font-bold" aria-label="Kurangi">−</button>
-              <span class="w-5 text-center font-bold">${cart[product.name]}</span>
-              <button type="button" onclick="changeCartQty('${product.name.replace(/'/g, "\\'")}', 1)" class="grid h-8 w-8 place-items-center rounded-lg border bg-white font-bold" aria-label="Tambah">+</button>
-            </div>
-          </div>`).join('')
-        : '<p class="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">Keranjang masih kosong. Silakan pilih produk terlebih dahulu.</p>';
-      const subtotal = items.reduce((sum, product) => sum + product.price * cart[product.name], 0);
+      const items = products.filter(p => cart[p.id]);
+      document.getElementById('checkoutItems').innerHTML = items.length ? items.map(p => `
+        <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3">
+          <div class="min-w-0"><p class="font-bold text-slate-800">${escapeHtml(p.name)}</p><p class="text-sm text-slate-500">${rupiah(p.price)} × ${cart[p.id]}</p></div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" data-qty="-1" data-id="${p.id}" class="grid h-8 w-8 place-items-center rounded-lg border bg-white font-bold">−</button>
+            <span class="w-5 text-center font-bold">${cart[p.id]}</span>
+            <button type="button" data-qty="1" data-id="${p.id}" class="grid h-8 w-8 place-items-center rounded-lg border bg-white font-bold">+</button>
+          </div>
+        </div>`).join('') : '<p class="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">Keranjang masih kosong. Silakan pilih produk terlebih dahulu.</p>';
+      const subtotal = items.reduce((sum,p) => sum + Number(p.price) * Number(cart[p.id]),0);
       document.getElementById('checkoutSubtotal').textContent = rupiah(subtotal);
     }
-
-    function changeCartQty(productName, change) {
-      cart[productName] = (cart[productName] || 0) + change;
-      if (cart[productName] <= 0) delete cart[productName];
-      saveCart();
-      updateCartDisplay();
-    }
-
-    function openCheckout() {
-      updateCartDisplay();
-      document.getElementById('checkoutModal').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function closeCheckout() {
-      document.getElementById('checkoutModal').classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
-
-    document.getElementById('checkoutModal').addEventListener('click', event => {
-      if (event.target.id === 'checkoutModal') closeCheckout();
+    document.getElementById('checkoutItems').addEventListener('click', event => {
+      const button = event.target.closest('[data-qty]'); if (button) changeCartQty(button.dataset.id, Number(button.dataset.qty));
     });
-
+    function openCheckout() { updateCartDisplay(); document.getElementById('checkoutModal').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+    function closeCheckout() { document.getElementById('checkoutModal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); }
+    document.getElementById('checkoutModal').addEventListener('click', event => { if (event.target.id === 'checkoutModal') closeCheckout(); });
     document.getElementById('checkoutForm').addEventListener('submit', event => {
       event.preventDefault();
-      const items = products.filter(product => cart[product.name]);
-      if (!items.length) {
-        alert('Keranjang masih kosong. Silakan pilih produk terlebih dahulu.');
-        return;
-      }
+      const items = products.filter(p => cart[p.id]);
+      if (!items.length) { alert('Keranjang masih kosong.'); return; }
       const courier = document.querySelector('input[name="courier"]:checked');
-      if (!courier) {
-        alert('Silakan pilih kurir pengiriman.');
-        return;
-      }
+      if (!courier) { alert('Silakan pilih kurir pengiriman.'); return; }
       const name = document.getElementById('customerName').value.trim();
       const phone = document.getElementById('customerPhone').value.trim();
       const address = document.getElementById('customerAddress').value.trim();
       const note = document.getElementById('customerNote').value.trim();
-      const subtotal = items.reduce((sum, product) => sum + product.price * cart[product.name], 0);
-      const orderLines = items.map(product => `- ${product.name} x ${cart[product.name]} = ${rupiah(product.price * cart[product.name])}`);
-      const message = [
-        'Halo UMMU GHAZZAL FROZENFOOD, saya ingin konfirmasi pesanan:',
-        '',
-        ...orderLines,
-        '',
-        `Subtotal produk: ${rupiah(subtotal)}`,
-        'Ongkir: Mohon konfirmasi admin terlebih dahulu',
-        `Pilihan kurir: ${courier.value}`,
-        '',
-        `Nama penerima: ${name}`,
-        `No. WhatsApp: ${phone}`,
-        `Alamat pengiriman: ${address}`,
-        note ? `Catatan: ${note}` : '',
-        '',
-        'Mohon konfirmasi stok, ongkir, dan total pembayaran. Terima kasih.'
-      ].filter(Boolean).join('\n');
-      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+      const subtotal = items.reduce((sum,p) => sum + Number(p.price) * Number(cart[p.id]),0);
+      const orderLines = items.map(p => `- ${p.name} x ${cart[p.id]} = ${rupiah(Number(p.price) * Number(cart[p.id]))}`);
+      const message = ['Halo UMMU GHAZZAL FROZENFOOD, saya ingin konfirmasi pesanan:','',...orderLines,'',`Subtotal produk: ${rupiah(subtotal)}`,'Ongkir: Mohon konfirmasi admin terlebih dahulu',`Pilihan kurir: ${courier.value}`,'',`Nama penerima: ${name}`,`No. WhatsApp: ${phone}`,`Alamat pengiriman: ${address}`,note ? `Catatan: ${note}` : '','', 'Mohon konfirmasi stok, ongkir, dan total pembayaran. Terima kasih.'].filter(Boolean).join('\n');
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,'_blank','noopener');
     });
-
     updateCartDisplay();
+    loadCatalog();
 
     document.getElementById('year').textContent = new Date().getFullYear();
-
     const menuBtn = document.getElementById('menuBtn');
     const navMenu = document.getElementById('navMenu');
-    menuBtn.addEventListener('click', () => {
-      const isHidden = navMenu.classList.toggle('hidden');
-      menuBtn.setAttribute('aria-expanded', String(!isHidden));
-    });
+    menuBtn.addEventListener('click', () => { const isHidden = navMenu.classList.toggle('hidden'); menuBtn.setAttribute('aria-expanded', String(!isHidden)); });
     navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      if (window.innerWidth < 768) {
-        navMenu.classList.add('hidden');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      }
+      if (window.innerWidth < 768) { navMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); }
     }));
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+    const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, {threshold:0.12});
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
