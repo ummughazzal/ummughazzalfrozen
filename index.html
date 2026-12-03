@@ -174,18 +174,16 @@
             <span>✓ Pilihan praktis</span><span>✓ Pesan via keranjang</span><span>✓ Pengiriman setiap hari</span>
           </div>
         </div>
-        <div id="promoCarousel" class="relative overflow-hidden rounded-2xl shadow-lg">
-          <div class="promo-slide relative"><img class="h-56 w-full object-cover sm:h-72" src="https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=1100&q=85" alt="Aneka hidangan frozen food"/><div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-rose-950/90 to-transparent p-5 pt-14 text-white"><p class="text-xs font-bold uppercase tracking-widest text-amber-200">UMMU GHAZZAL SHOP</p><p class="mt-1 text-xl font-extrabold">Stok Frozen Food, Siap Setiap Saat!</p></div></div>
-          <div class="promo-slide hidden relative"><img class="h-56 w-full object-cover sm:h-72" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1100&q=85" alt="Dimsum pilihan"/><div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-rose-950/90 to-transparent p-5 pt-14 text-white"><p class="text-xs font-bold uppercase tracking-widest text-amber-200">CAMILAN FAVORIT</p><p class="mt-1 text-xl font-extrabold">Nikmat untuk Keluarga</p></div></div>
-          <div class="promo-slide hidden relative"><img class="h-56 w-full object-cover sm:h-72" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1100&q=85" alt="Camilan kentang goreng"/><div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-rose-950/90 to-transparent p-5 pt-14 text-white"><p class="text-xs font-bold uppercase tracking-widest text-amber-200">PESAN MUDAH</p><p class="mt-1 text-xl font-extrabold">Pilih Produk, Checkout, Chat Kami</p></div></div>
-          <button type="button" id="promoPrev" aria-label="Banner sebelumnya" class="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-rose-950 shadow">‹</button><button type="button" id="promoNext" aria-label="Banner berikutnya" class="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-rose-950 shadow">›</button>
-          <div class="absolute bottom-3 right-4 flex gap-1.5"><button class="promo-dot h-2.5 w-2.5 rounded-full bg-white" aria-label="Banner 1"></button><button class="promo-dot h-2.5 w-2.5 rounded-full bg-white/50" aria-label="Banner 2"></button><button class="promo-dot h-2.5 w-2.5 rounded-full bg-white/50" aria-label="Banner 3"></button></div>
+        <div class="relative">
+          <img class="h-56 w-full rounded-2xl object-cover shadow-lg sm:h-72" src="https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=1100&q=85" alt="Aneka hidangan frozen food"/>
+          <div class="absolute bottom-3 left-3 rounded-lg bg-white/95 px-4 py-3 shadow">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-brand-600">UMMU GHAZZAL</p>
+            <p class="text-sm font-extrabold text-slate-900">Solusi Praktis Dapur Bunda</p>
+          </div>
         </div>
       </div>
     </section>
 
-
-    <section class="bg-white py-10"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="mb-5 flex items-end justify-between"><div><p class="text-xs font-extrabold uppercase tracking-widest text-rose-800">Belanja lebih praktis</p><h2 class="mt-2 text-2xl font-extrabold text-slate-900">Kategori Favorit</h2></div><a href="produk.html" class="text-sm font-bold text-rose-900">Lihat semua →</a></div><div class="grid grid-cols-2 gap-3 sm:grid-cols-5"><a href="produk.html?q=Nugget" class="rounded-2xl bg-rose-50 p-4 text-center font-bold text-rose-950">🍗<span class="mt-2 block text-sm">Nugget</span></a><a href="produk.html?q=Dimsum" class="rounded-2xl bg-amber-50 p-4 text-center font-bold text-rose-950">🥟<span class="mt-2 block text-sm">Dimsum</span></a><a href="produk.html?q=Sosis" class="rounded-2xl bg-rose-50 p-4 text-center font-bold text-rose-950">🌭<span class="mt-2 block text-sm">Sosis</span></a><a href="produk.html?q=Bakso" class="rounded-2xl bg-amber-50 p-4 text-center font-bold text-rose-950">🍡<span class="mt-2 block text-sm">Bakso</span></a><a href="produk.html?q=Camilan" class="rounded-2xl bg-rose-50 p-4 text-center font-bold text-rose-950">🍟<span class="mt-2 block text-sm">Camilan</span></a></div><div class="mb-5 mt-10 flex items-end justify-between"><div><p class="text-xs font-extrabold uppercase tracking-widest text-rose-800">Pilihan toko</p><h2 class="mt-2 text-2xl font-extrabold text-slate-900">Produk Terlaris</h2></div><a href="produk.html" class="text-sm font-bold text-rose-900">Jelajahi produk →</a></div><div id="homeProductGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5"></div></div></section>
     <!-- Keunggulan -->
     <section id="keunggulan" class="py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -305,11 +303,6 @@
           <textarea id="customerNote" maxlength="300" rows="2" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand-500" placeholder="Contoh: rumah pagar putih, jangan ditekan bel"></textarea>
         </label>
 
-        <label class="block text-sm font-bold text-slate-700">Area pengiriman (estimasi ongkir)
-          <select id="deliveryZone" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal"><option value="">Pilih area Makassar</option><option value="near">Area dekat toko — Rp10.000</option><option value="mid">Area sedang — Rp15.000</option><option value="far">Area jauh — Rp20.000</option></select>
-        </label>
-        <div class="rounded-xl bg-amber-50 p-4 text-sm"><div class="flex justify-between"><span>Estimasi ongkir</span><b id="estimatedShipping">Pilih area</b></div><div class="mt-2 flex justify-between text-base"><span class="font-extrabold">Estimasi total</span><b id="estimatedTotal">Rp0</b></div><p class="mt-2 text-xs text-amber-900">Estimasi awal, bukan tarif kurir langsung. Biaya final dikonfirmasi admin berdasarkan alamat.</p></div>
-        <fieldset><legend class="text-sm font-extrabold text-slate-900">Metode pembayaran</legend><div class="mt-3 grid grid-cols-3 gap-2 text-sm"><label class="rounded-xl border p-3"><input type="radio" name="paymentMethod" value="Transfer Bank" required> Transfer</label><label class="rounded-xl border p-3"><input type="radio" name="paymentMethod" value="QRIS"> QRIS</label><label class="rounded-xl border p-3"><input type="radio" name="paymentMethod" value="COD"> COD</label></div></fieldset>
         <fieldset>
           <legend class="text-sm font-extrabold text-slate-900">Pilih kurir instan</legend>
           <div class="mt-3 grid gap-3 sm:grid-cols-3">
@@ -502,95 +495,5 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
-
-<script>
-/* Peningkatan marketplace Ummu Ghazzal */
-(function(){
-  const money = v => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(v);
-  const variantOptions = ['Original','Pedas','Keju'];
-  let detailProduct = null;
-  let detailVariant = 'Original';
-  let detailQty = 1;
-  const cartKey = (name, variant) => name + '::' + variant;
-  const unpack = key => { const i=key.lastIndexOf('::'); return i<0?[key,'Original']:[key.slice(0,i),key.slice(i+2)]; };
-  const findProduct = key => { const [name] = unpack(key); return products.find(p=>p.name===name); };
-  const safe = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function addVariantToCart(name,variant,qty){
-    const p=products.find(x=>x.name===name); if(!p)return;
-    const key=cartKey(name,variant); cart[key]=(cart[key]||0)+qty;
-    localStorage.setItem('ummuGhazzalCart',JSON.stringify(cart)); updateCartDisplay();
-  }
-  window.openProductDetail = name => {
-    detailProduct=products.find(p=>p.name===name); if(!detailProduct)return;
-    detailVariant=variantOptions[0]; detailQty=1;
-    let modal=document.getElementById('productDetailModal');
-    if(!modal){modal=document.createElement('div');modal.id='productDetailModal';modal.className='fixed inset-0 z-[70] hidden overflow-y-auto bg-slate-950/60 p-4';modal.innerHTML=`<div class="mx-auto my-8 max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl sm:grid sm:grid-cols-2"><div class="relative bg-rose-50"><img id="detailImage" class="h-64 w-full object-cover sm:h-full" alt=""></div><div class="p-6 sm:p-8"><button onclick="closeProductDetail()" class="float-right rounded-full border px-3 py-1 text-xl">×</button><p id="detailCategory" class="text-xs font-bold uppercase tracking-widest text-rose-700"></p><h2 id="detailName" class="mt-2 text-2xl font-extrabold"></h2><p id="detailPrice" class="mt-3 text-xl font-extrabold text-rose-800"></p><p id="detailDesc" class="mt-3 text-sm leading-6 text-slate-600"></p><label class="mt-6 block text-sm font-bold">Pilih varian<select id="detailVariant" class="mt-2 w-full rounded-xl border p-3"></select></label><div class="mt-5 flex items-center gap-4"><span class="text-sm font-bold">Jumlah</span><div class="flex items-center gap-4 rounded-xl border p-2"><button onclick="detailChangeQty(-1)" class="px-2 font-bold">−</button><b id="detailQty">1</b><button onclick="detailChangeQty(1)" class="px-2 font-bold">+</button></div></div><button onclick="confirmAddDetail()" class="mt-7 w-full rounded-xl bg-rose-900 px-5 py-3 font-extrabold text-white">Tambah ke Keranjang</button></div></div>`;document.body.appendChild(modal);}
-    document.getElementById('detailImage').src=detailProduct.image;document.getElementById('detailImage').alt=detailProduct.alt||detailProduct.name;
-    document.getElementById('detailCategory').textContent=detailProduct.category;document.getElementById('detailName').textContent=detailProduct.name;
-    document.getElementById('detailPrice').textContent=money(detailProduct.price);document.getElementById('detailDesc').textContent=detailProduct.desc;
-    document.getElementById('detailVariant').innerHTML=variantOptions.map(v=>`<option>${v}</option>`).join('');
-    document.getElementById('detailVariant').onchange=e=>detailVariant=e.target.value;
-    document.getElementById('detailQty').textContent='1';modal.classList.remove('hidden');
-  };
-  window.closeProductDetail=()=>document.getElementById('productDetailModal')?.classList.add('hidden');
-  window.detailChangeQty=n=>{detailQty=Math.max(1,detailQty+n);document.getElementById('detailQty').textContent=detailQty;};
-  window.confirmAddDetail=()=>{if(detailProduct)addVariantToCart(detailProduct.name,detailVariant,detailQty);closeProductDetail();};
-  window.addToCart=name=>addVariantToCart(name,'Original',1);
-  window.changeCartQty=(key,delta)=>{cart[key]=(cart[key]||0)+delta;if(cart[key]<=0)delete cart[key];localStorage.setItem('ummuGhazzalCart',JSON.stringify(cart));updateCartDisplay();};
-  window.removeCartItem=key=>{delete cart[key];localStorage.setItem('ummuGhazzalCart',JSON.stringify(cart));updateCartDisplay();};
-  window.updateCartDisplay=function(){
-    const keys=Object.keys(cart).filter(k=>cart[k]>0);const count=keys.reduce((s,k)=>s+cart[k],0);
-    document.getElementById('cartCount').textContent=count;
-    const subtotal=keys.reduce((s,k)=>s+(findProduct(k)?.price||0)*cart[k],0);
-    const wrap=document.getElementById('checkoutItems');
-    if(wrap)wrap.innerHTML=keys.length?keys.map(k=>{const p=findProduct(k),v=unpack(k)[1];return `<div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3"><img src="${p.image}" class="h-14 w-14 rounded-lg object-cover" alt=""><div class="min-w-0 flex-1"><p class="font-bold text-slate-800">${safe(p.name)}</p><p class="text-xs text-slate-500">${safe(v)} · ${money(p.price)}</p><p class="text-sm font-bold">${money(p.price*cart[k])}</p></div><div class="flex items-center gap-2"><button onclick="changeCartQty('${safe(k)}',-1)" class="h-8 w-8 rounded-lg border bg-white">−</button><b>${cart[k]}</b><button onclick="changeCartQty('${safe(k)}',1)" class="h-8 w-8 rounded-lg border bg-white">+</button><button onclick="removeCartItem('${safe(k)}')" class="ml-1 text-lg text-red-600" aria-label="Hapus">×</button></div></div>`}).join(''):'<p class="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">Keranjang masih kosong.</p>';
-    const sub=document.getElementById('checkoutSubtotal');if(sub)sub.textContent=money(subtotal);
-    updateDeliveryEstimate();
-  };
-  window.openCheckout=function(){updateCartDisplay();document.getElementById('checkoutModal').classList.remove('hidden');document.body.classList.add('overflow-hidden');};
-  window.closeCheckout=function(){document.getElementById('checkoutModal').classList.add('hidden');document.body.classList.remove('overflow-hidden');};
-  window.updateDeliveryEstimate=function(){
-    const zone=document.getElementById('deliveryZone');if(!zone)return;
-    const fees={near:10000,mid:15000,far:20000};const fee=fees[zone.value]||0;
-    const keys=Object.keys(cart).filter(k=>cart[k]>0);const subtotal=keys.reduce((s,k)=>s+(findProduct(k)?.price||0)*cart[k],0);
-    const ship=document.getElementById('estimatedShipping');if(ship)ship.textContent=fee?money(fee):'Pilih area';
-    const total=document.getElementById('estimatedTotal');if(total)total.textContent=money(subtotal+fee);
-  };
-  function card(p){return `<article class="market-card overflow-hidden rounded-2xl border border-rose-100 bg-white shadow-sm"><button class="relative block aspect-square w-full overflow-hidden bg-rose-50 text-left" onclick="openProductDetail('${safe(p.name)}')"><img src="${p.image}" alt="${safe(p.alt||p.name)}" loading="lazy" class="h-full w-full object-cover"><span class="absolute left-2 top-2 rounded-md bg-rose-900 px-2 py-1 text-[10px] font-bold text-white">${safe(p.category)}</span>${p.discount?`<span class="absolute right-2 top-2 rounded-md bg-amber-400 px-2 py-1 text-[10px] font-extrabold text-rose-950">${safe(p.discount)}</span>`:''}</button><div class="p-3 sm:p-4"><button onclick="openProductDetail('${safe(p.name)}')" class="line-clamp-2 min-h-10 text-left text-sm font-bold text-slate-800">${safe(p.name)}</button><p class="mt-2 font-extrabold text-rose-900">${money(p.price)}</p><p class="mt-1 text-[11px] text-slate-500">📍 Makassar · Ummu Ghazzal Shop</p><div class="mt-3 flex gap-2"><button onclick="openProductDetail('${safe(p.name)}')" class="flex-1 rounded-lg border border-rose-200 px-2 py-2 text-xs font-bold text-rose-900">Detail</button><button onclick="addToCart('${safe(p.name)}')" class="flex-1 rounded-lg bg-rose-900 px-2 py-2 text-xs font-bold text-white">+ Keranjang</button></div></div></article>`;}
-  window.renderProducts=function(){
-    const term=(document.getElementById('productSearch')?.value||'').trim().toLowerCase();
-    const cat=document.querySelector('#categoryFilters .active')?.dataset.category||'Semua';
-    let list=products.filter(p=>(cat==='Semua'||p.category===cat)&&`${p.name} ${p.desc} ${p.category}`.toLowerCase().includes(term));
-    const sort=document.getElementById('productSort')?.value||'featured';if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'id'));
-    const grid=document.getElementById('productGrid');if(grid)grid.innerHTML=list.length?list.map(card).join(''):'<p class="col-span-full rounded-xl bg-white p-10 text-center">Produk tidak ditemukan.</p>';
-    const count=document.getElementById('productResultCount');if(count)count.textContent=`${list.length} produk ditemukan`;
-  };
-  // Search instan pada halaman beranda dan katalog.
-  const search=document.getElementById('productSearch');
-  if(search){search.addEventListener('input',()=>{if(document.getElementById('productGrid'))renderProducts();else if(homeGrid){const q=search.value.trim().toLowerCase();const hits=products.filter(p=>(p.name+' '+p.desc+' '+p.category).toLowerCase().includes(q));homeGrid.innerHTML=hits.length?hits.slice(0,8).map(card).join(''):'<p class="col-span-full py-8 text-center text-sm text-slate-500">Produk tidak ditemukan.</p>';}});}
-  const form=document.getElementById('marketSearchForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('productGrid'))renderProducts();else location.href='produk.html?q='+encodeURIComponent(search?.value||'');});
-  // Carousel banner promo halaman utama.
-  const promo=document.getElementById('promoCarousel');if(promo){const slides=[...promo.querySelectorAll('.promo-slide')],dots=[...promo.querySelectorAll('.promo-dot')];let active=0;const show=n=>{active=(n+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle('hidden',i!==active));dots.forEach((el,i)=>el.classList.toggle('bg-white/50',i!==active));dots.forEach((el,i)=>el.classList.toggle('bg-white',i===active));};document.getElementById('promoPrev').onclick=()=>show(active-1);document.getElementById('promoNext').onclick=()=>show(active+1);dots.forEach((d,i)=>d.onclick=()=>show(i));setInterval(()=>show(active+1),5000);}
-  // Tampilkan katalog pilihan pada halaman utama.
-  const homeGrid=document.getElementById('homeProductGrid');if(homeGrid)homeGrid.innerHTML=products.slice(0,4).map(card).join('');
-  const query=new URLSearchParams(location.search).get('q');if(query&&search){search.value=query;renderProducts();}
-  // Estimasi ongkir indikatif berdasarkan zona; tarif final tetap dikonfirmasi admin/kurir.
-  const zone=document.getElementById('deliveryZone');if(zone)zone.addEventListener('change',updateDeliveryEstimate);
-  const formCheckout=document.getElementById('checkoutForm');
-  if(formCheckout)formCheckout.addEventListener('submit',e=>{
-    e.preventDefault();e.stopImmediatePropagation();const keys=Object.keys(cart).filter(k=>cart[k]>0);if(!keys.length){alert('Keranjang masih kosong.');return;}
-    const courier=document.querySelector('input[name="courier"]:checked')?.value||'Dikonfirmasi admin';
-    const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim(),address=document.getElementById('customerAddress').value.trim(),note=document.getElementById('customerNote').value.trim();
-    const zoneValue=document.getElementById('deliveryZone')?.selectedOptions[0]?.text||'Belum dipilih';
-    const fees={near:10000,mid:15000,far:20000};const fee=fees[zone?.value]||0;
-    const payment=document.querySelector('input[name="paymentMethod"]:checked')?.value||'Belum dipilih';
-    const subtotal=keys.reduce((s,k)=>s+(findProduct(k)?.price||0)*cart[k],0);
-    const lines=keys.map(k=>{const p=findProduct(k),v=unpack(k)[1];return `- ${p.name} (${v}) x ${cart[k]} = ${money(p.price*cart[k])}`;});
-    const msg=['Halo UMMU GHAZZAL FROZENFOOD, saya ingin memesan:', '',...lines,'',`Subtotal: ${money(subtotal)}`,`Estimasi ongkir (${zoneValue}): ${fee?money(fee):'Konfirmasi admin'}`,`Estimasi total: ${money(subtotal+fee)}`,`Kurir: ${courier}`,`Metode pembayaran: ${payment}`,'',`Nama: ${name}`,`WhatsApp: ${phone}`,`Alamat: ${address}`,note?`Catatan: ${note}`:'','Mohon konfirmasi stok, ongkir final, dan instruksi pembayaran.'].filter(Boolean).join('\n');
-    window.open(`https://wa.me/6285161615329?text=${encodeURIComponent(msg)}`,'_blank','noopener');
-  },true);
-  updateCartDisplay();
-})();
-</script>
-\n</body>
+</body>
 </html>
