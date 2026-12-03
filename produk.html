@@ -87,33 +87,64 @@
       header.sticky #navMenu { background:#65001b; }
     }
 \n    /* Penyesuaian warna tombol header: Cari merah tua, Keranjang putih */
+    .market-topbar {
+      background: #16845b !important;
+      color: #ffffff !important;
+      border-bottom: 1px solid #126b49 !important;
+    }
+    header.sticky {
+      background: #ffffff !important;
+      border-color: #b8e6ce !important;
+      box-shadow: 0 5px 18px rgba(13,69,50,.08) !important;
+    }
+    header.sticky nav a,
+    header.sticky nav a span,
+    header.sticky #menuBtn {
+      color: #126b49 !important;
+    }
+    header.sticky #navMenu {
+      background: #ffffff !important;
+      border-color: #d9f2e4 !important;
+    }
+    header.sticky .nav-link:hover {
+      color: #0d4532 !important;
+      background: #effaf4 !important;
+    }
     .market-search button,
-    header.sticky .market-search button {
-      background:#4b0015 !important;
-      color:#ffffff !important;
-      border-color:#4b0015 !important;
+    header.sticky .market-search button,
+    #cartButton,
+    header.sticky #cartButton,
+    #beranda a[href="produk.html"],
+    #beranda a[href^="https://wa.me"],
+    #produk a[href="produk.html"],
+    #kontak a[href^="https://wa.me"],
+    #checkoutForm button[type="submit"] {
+      background: #ffffff !important;
+      color: #126b49 !important;
+      border: 1px solid #8fd5b1 !important;
+      box-shadow: 0 2px 8px rgba(13,69,50,.08) !important;
     }
     .market-search button:hover,
-    header.sticky .market-search button:hover {
-      background:#35000f !important;
-      color:#ffffff !important;
-    }
-    #cartButton,
-    header.sticky #cartButton {
-      background:#ffffff !important;
-      color:#65001b !important;
-      border:1px solid #c9a64b !important;
-      box-shadow:0 2px 8px rgba(0,0,0,.12);
-    }
+    header.sticky .market-search button:hover,
     #cartButton:hover,
-    header.sticky #cartButton:hover {
-      background:#fff8e8 !important;
-      color:#4b0015 !important;
+    header.sticky #cartButton:hover,
+    #beranda a[href="produk.html"]:hover,
+    #beranda a[href^="https://wa.me"]:hover,
+    #produk a[href="produk.html"]:hover,
+    #kontak a[href^="https://wa.me"]:hover,
+    #checkoutForm button[type="submit"]:hover {
+      background: #effaf4 !important;
+      color: #0d4532 !important;
     }
     #cartButton #cartCount,
     header.sticky #cartButton #cartCount {
-      background:#65001b !important;
-      color:#f8e8b7 !important;
+      background: #16845b !important;
+      color: #ffffff !important;
+    }
+    #menuBtn {
+      background: #ffffff;
+      color: #126b49;
+      border-color: #b8e6ce;
     }
   </style>
 
