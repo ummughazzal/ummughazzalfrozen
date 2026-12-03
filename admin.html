@@ -9,8 +9,8 @@
 <script>
 // Ganti dengan Project URL dan anon/public key dari Supabase > Project Settings > API.
 // Jangan pernah menaruh service_role key di website publik.
-const SUPABASE_URL="https://popwnngbxfawfvvwrmws.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_r85hPGd5PZI3mC5nM8P9bA_3SpsY27a";
+const SUPABASE_URL="MASUKKAN_PROJECT_URL_ANDA";
+const SUPABASE_ANON_KEY="MASUKKAN_ANON_PUBLIC_KEY_ANDA";
 const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('MASUKKAN_')&&!SUPABASE_ANON_KEY.includes('MASUKKAN_');
 const $=id=>document.getElementById(id);let db=null,products=[],imageUrl='';
 const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));
