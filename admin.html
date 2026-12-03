@@ -17,55 +17,8 @@ const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',m
 function msg(id,t,bad=false){$(id).textContent=t;$(id).className='text-sm mt-3 '+(bad?'text-red-600':'text-emerald-700')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 if(configured){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);$('configNotice').classList.add('hide')}else{msg('loginMessage','Isi konfigurasi Supabase di bagian akhir file admin.html.',true);$('loginForm').querySelector('button').disabled=true}
-$('loginForm').addEventListener('submit',async e=>{
-  e.preventDefault(); if(!db)return;
-  const button=$('loginForm').querySelector('button[type=submit]');
-  button.disabled=true; msg('loginMessage','Memeriksa akun...');
-  try {
-    const identity=$('loginEmail').value.trim();
-    const credentials=identity.includes('@')?{email:identity,password:$('loginPassword').value}:{phone:identity,password:$('loginPassword').value};
-    const {data,error}=await db.auth.signInWithPassword(credentials);
-    if(error){msg('loginMessage','Login Supabase gagal: '+error.message,true);return;}
-    await verifyAdmin(data.user);
-  } catch(err) {
-    msg('loginMessage','Terjadi kesalahan: '+(err.message||String(err)),true);
-  } finally { button.disabled=false; }
-});
-async function verifyAdmin(user){
-  // Tampilkan UUID yang sedang login agar dapat dicocokkan dengan auth.users.
-  msg('loginMessage','Login berhasil. Memeriksa profil admin...');
-  let result;
-  try {
-    result = await db.from('profiles')
-      .select('role,full_name')
-      .eq('id', user.id)
-      .maybeSingle();
-  } catch (err) {
-    await db.auth.signOut();
-    msg('loginMessage','Tidak dapat menghubungi tabel profiles: '+(err.message||String(err)),true);
-    return;
-  }
-  const {data,error} = result;
-  if(error){
-    await db.auth.signOut();
-    msg('loginMessage','Gagal membaca public.profiles: '+error.message+' (kode '+(error.code||'tanpa kode')+'). UUID login: '+user.id,true);
-    return;
-  }
-  if(!data){
-    await db.auth.signOut();
-    msg('loginMessage','Profil tidak ditemukan untuk UUID login: '+user.id+'. Pastikan public.profiles.id sama dengan auth.users.id.',true);
-    return;
-  }
-  if(data.role !== 'admin'){
-    await db.auth.signOut();
-    msg('loginMessage','Role profil adalah '+(data.role||'kosong')+', bukan admin. UUID login: '+user.id,true);
-    return;
-  }
-  $('loginPanel').classList.add('hide');
-  $('dashboard').classList.remove('hide');
-  $('adminIdentity').textContent='Login sebagai '+(data.full_name||user.email||'Admin');
-  await Promise.all([loadCategories(),loadProducts()]);
-}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;msg('loginMessage','Memeriksa akun...');const identity=$('loginEmail').value.trim();const credentials=identity.includes('@')?{email:identity,password:$('loginPassword').value}:{phone:identity,password:$('loginPassword').value};const {data,error}=await db.auth.signInWithPassword(credentials);if(error){msg('loginMessage',error.message,true);return}await verifyAdmin(data.user)});
+async function verifyAdmin(user){const {data,error}=await db.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();if(error){await db.auth.signOut();msg('loginMessage','Gagal membaca profil: '+error.message+' (kode '+error.code+')',true);return}if(!data||data.role!=='admin'){await db.auth.signOut();msg('loginMessage',!data?'Profil akun tidak ditemukan.':'Role akun bukan admin: '+data.role,true);return}$('loginPanel').classList.add('hide');$('dashboard').classList.remove('hide');$('adminIdentity').textContent='Login sebagai '+(data.full_name||user.email||'Admin');await Promise.all([loadCategories(),loadProducts()])}
 async function restore(){if(!db)return;const {data}=await db.auth.getSession();if(data.session)await verifyAdmin(data.session.user)}restore();
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();$('dashboard').classList.add('hide');$('loginPanel').classList.remove('hide');$('loginPassword').value=''};
 async function loadCategories(){const {data,error}=await db.from('categories').select('id,name').order('sort_order');if(error){msg('formMessage','Gagal memuat kategori: '+error.message,true);return}$('category').innerHTML='<option value="">Tanpa kategori</option>'+(data||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}
@@ -73,8 +26,8 @@ async function loadProducts(){const body=$('productsBody');body.innerHTML='<tr><
 $('productsBody').addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');if(edit){const p=products.find(x=>x.id===edit.dataset.edit);fill(p)}if(del){const p=products.find(x=>x.id===del.dataset.del);if(!p||!confirm(`Hapus produk ${p.name}?`))return;const {error}=await db.from('products').delete().eq('id',p.id);if(error){msg('listMessage','Gagal menghapus: '+error.message,true);return}msg('listMessage','Produk berhasil dihapus.');loadProducts()}});
 function fill(p){$('productId').value=p.id;$('name').value=p.name||'';$('category').value=p.category_id||'';$('description').value=p.description||'';$('price').value=p.price||0;$('resellerPrice').value=p.reseller_price??'';$('stock').value=p.stock||0;$('unit').value=p.unit||'pcs';$('isActive').checked=!!p.is_active;$('isFeatured').checked=!!p.is_featured;imageUrl=p.image_url||'';if(imageUrl){$('imagePreview').src=imageUrl;$('imagePreview').classList.remove('hide')}else $('imagePreview').classList.add('hide');$('formTitle').textContent='Edit Produk';$('saveBtn').textContent='Simpan Perubahan';scrollTo({top:0,behavior:'smooth'})}
 function resetForm(){$('productForm').reset();$('productId').value='';$('stock').value=0;$('unit').value='pcs';$('isActive').checked=true;$('imagePreview').classList.add('hide');$('imageFile').value='';$('formTitle').textContent='Tambah Produk';$('saveBtn').textContent='Simpan Produk';imageUrl=''}
-$('resetBtn').onclick=resetForm;$('refreshBtn').onclick=loadProducts;
+$('resetBtn').onclick=resetForm;$('refreshBtn').onclick=async()=>{await Promise.all([loadCategories(),loadProducts()])};
 $('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')||f.size>5*1024*1024){msg('formMessage','Pilih gambar dengan ukuran maksimal 5 MB.',true);e.target.value='';return}$('imagePreview').src=URL.createObjectURL(f);$('imagePreview').classList.remove('hide')});
-async function uploadImage(file){const path=`products/${Date.now()}-${crypto.randomUUID()}-${file.name.toLowerCase().replace(/[^a-z0-9.-]/g,'-')}`;const {error}=await db.storage.from('product-images').upload(path,file,{cacheControl:'3600',upsert:false});if(error)throw error;return db.storage.from('product-images').getPublicUrl(path).data.publicUrl}
+async function uploadImage(file){const safeName=file.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9.-]/g,'-');const path=`products/${Date.now()}-${crypto.randomUUID()}-${safeName}`;const {error}=await db.storage.from('product-images').upload(path,file,{cacheControl:'3600',upsert:false});if(error)throw error;return db.storage.from('product-images').getPublicUrl(path).data.publicUrl}
 $('productForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('saveBtn');btn.disabled=true;btn.textContent='Menyimpan...';try{const file=$('imageFile').files[0];if(file)imageUrl=await uploadImage(file);const name=$('name').value.trim();const slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const row={name,slug,category_id:$('category').value||null,description:$('description').value.trim(),price:Number($('price').value),reseller_price:$('resellerPrice').value===''?null:Number($('resellerPrice').value),stock:Number($('stock').value||0),unit:$('unit').value.trim()||'pcs',image_url:imageUrl||null,is_active:$('isActive').checked,is_featured:$('isFeatured').checked,updated_at:new Date().toISOString()};const id=$('productId').value;const result=id?await db.from('products').update(row).eq('id',id):await db.from('products').insert(row);if(result.error)throw result.error;msg('formMessage',id?'Produk diperbarui.':'Produk berhasil ditambahkan.');resetForm();await loadProducts()}catch(err){msg('formMessage','Gagal menyimpan: '+err.message,true)}finally{btn.disabled=false;btn.textContent=$('productId').value?'Simpan Perubahan':'Simpan Produk'}});
 </script></body></html>
