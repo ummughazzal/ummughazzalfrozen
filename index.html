@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#087B57" />
+  <meta name="theme-color" content="#16834a" />
   <meta name="description" content="UMMU GHAZZAL FROZENFOOD — Solusi Praktis Dapur Bunda. Frozen food pilihan untuk keluarga di Makassar." />
   <title>UMMU GHAZZAL FROZENFOOD | Solusi Praktis Dapur Bunda</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -12,8 +12,9 @@
       theme: {
         extend: {
           colors: {
-            brand: { 50:'#EAF7F0', 100:'#DDF3E7', 200:'#A8DEC5', 300:'#83C9A8', 400:'#36A879', 500:'#087B57', 600:'#075B42', 700:'#064B38', 800:'#053D2E', 900:'#032F23' },
-            burgundy: { 50:'#EAF7F0', 100:'#DDF3E7', 200:'#A8DEC5', 300:'#83C9A8', 400:'#36A879', 500:'#087B57', 600:'#075B42', 700:'#064B38', 800:'#053D2E', 900:'#032F23' },
+            brand: { 50:'#ecfdf5', 100:'#d1fae5', 200:'#a7f3d0', 300:'#6ee7b7', 400:'#34d399', 500:'#16834a', 600:'#137342', 700:'#11613a', 800:'#104b32', 900:'#083b28' },
+            burgundy: { 50:'#ecfdf5', 100:'#d1fae5', 200:'#a7f3d0', 300:'#6ee7b7', 400:'#34d399', 500:'#16834a', 600:'#137342', 700:'#11613a', 800:'#104b32', 900:'#083b28' },
+            mint: { 50:'#f0fdf4', 100:'#dcfce7', 200:'#bbf7d0', 300:'#86efac', 400:'#4ade80', 500:'#22c55e', 600:'#16a34a', 700:'#15803d', 800:'#166534', 900:'#14532d' },
             ink: '#253044'
           },
           fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
@@ -28,18 +29,18 @@
   <style>
     html { scroll-behavior: smooth; }
     body { font-family: 'DM Sans', sans-serif; }
-    .hero-pattern { background-image: radial-gradient(#83C9A8 1px, transparent 1px); background-size: 19px 19px; }
+    .hero-pattern { background-image: radial-gradient(#6ee7b7 1px, transparent 1px); background-size: 19px 19px; }
     .nav-link { transition: color .2s ease; }
-    .nav-link:hover { color: #075B42; }
+    .nav-link:hover { color: #137342; }
     .product-card img { transition: transform .45s ease; }
     .product-card:hover img { transform: scale(1.06); }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .market-topbar { background:#13865F; color:#fff; }
+    .market-topbar { background:#16834a; color:#fff; }
     .market-search { box-shadow:0 2px 8px rgba(0,0,0,.10); }
-    .market-chip { white-space:nowrap; border:1px solid #83C9A8; background:#fff; color:#075B42; }
-    .market-chip.active,.market-chip:hover { background:#EAF7F0; border-color:#087B57; color:#053D2E; }
+    .market-chip { white-space:nowrap; border:1px solid #6ee7b7; background:#fff; color:#166534; }
+    .market-chip.active,.market-chip:hover { background:#e8f8ef; border-color:#16834a; color:#104b32; }
     .market-card { transition:transform .18s ease, box-shadow .18s ease; }
     .market-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,.10); }
     .market-card img { transition:transform .35s ease; }
@@ -51,99 +52,79 @@
     }
 
 
-    /* Header burgundi elegan dengan aksen emas */
+    /* Header hijau elegan dengan aksen mint */
     .market-topbar {
-      background:#064B38;
-      color:#DDF3E7;
+      background:#0b5133;
+      color:#d9f5e7;
       border-bottom:1px solid rgba(212,175,55,.55);
     }
     header.sticky {
-      background:#075B42 !important;
-      border-color:#A8DEC5 !important;
+      background:#126b3e !important;
+      border-color:#86d9b3 !important;
       box-shadow:0 5px 18px rgba(35,0,10,.16);
     }
-    header.sticky nav a, header.sticky nav a span { color:#FFFFFF !important; }
-    header.sticky nav > a:first-child span:first-of-type { color:#DDF3E7 !important; }
-    header.sticky nav > a:first-child span span { color:#83C9A8 !important; }
+    header.sticky nav a, header.sticky nav a span { color:#f5fff9 !important; }
+    header.sticky nav > a:first-child span:first-of-type { color:#d9f5e7 !important; }
+    header.sticky nav > a:first-child span span { color:#b8ead2 !important; }
     header.sticky .nav-link:hover {
-      color:#DDF3E7 !important;
+      color:#d9f5e7 !important;
       background:rgba(212,175,55,.12);
     }
-    header.sticky #navMenu { background:#075B42; border-color:rgba(212,175,55,.45); }
-    header.sticky #menuBtn { color:#DDF3E7; border-color:#A8DEC5; }
+    header.sticky #navMenu { background:#126b3e; border-color:rgba(212,175,55,.45); }
+    header.sticky #menuBtn { color:#d9f5e7; border-color:#86d9b3; }
     header.sticky #cartButton {
-      background:linear-gradient(135deg,#DDF3E7,#A8DEC5);
-      color:#053D2E;
-      border:1px solid #EAF7F0;
+      background:linear-gradient(135deg,#c9f3df,#86d9b3);
+      color:#104b32;
+      border:1px solid #e4f8ee;
       box-shadow:0 2px 8px rgba(0,0,0,.16);
     }
-    header.sticky #cartButton:hover { background:#A8DEC5; }
-    header.sticky #cartButton #cartCount { background:#075B42; color:#EAF7F0; }
-    header.sticky .market-search { border-color:#A8DEC5; }
-    header.sticky .market-search button { background:#A8DEC5; color:#032F23; }
-    header.sticky .market-search button:hover { background:#A8DEC5; }
+    header.sticky #cartButton:hover { background:#a8e5c7; }
+    header.sticky #cartButton #cartCount { background:#126b3e; color:#e4f8ee; }
+    header.sticky .market-search { border-color:#86d9b3; }
+    header.sticky .market-search button { background:#86d9b3; color:#083b28; }
+    header.sticky .market-search button:hover { background:#a8e5c7; }
     @media (max-width:640px) {
-      header.sticky #navMenu { background:#075B42; }
+      header.sticky #navMenu { background:#126b3e; }
     }
-\n    /* Penyesuaian warna tombol header: Cari merah tua, Keranjang putih */
+\n    /* Penyesuaian warna tombol header: hijau dan mint */
     .market-search button,
     header.sticky .market-search button {
-      background:#075B42 !important;
+      background:#145c3b !important;
       color:#ffffff !important;
-      border-color:#075B42 !important;
+      border-color:#145c3b !important;
     }
     .market-search button:hover,
     header.sticky .market-search button:hover {
-      background:#053D2E !important;
+      background:#0b422b !important;
       color:#ffffff !important;
     }
     #cartButton,
     header.sticky #cartButton {
       background:#ffffff !important;
-      color:#075B42 !important;
-      border:1px solid #A8DEC5 !important;
+      color:#126b3e !important;
+      border:1px solid #86d9b3 !important;
       box-shadow:0 2px 8px rgba(0,0,0,.12);
     }
     #cartButton:hover,
     header.sticky #cartButton:hover {
-      background:#EAF7F0 !important;
-      color:#075B42 !important;
+      background:#effbf4 !important;
+      color:#145c3b !important;
     }
     #cartButton #cartCount,
     header.sticky #cartButton #cartCount {
-      background:#075B42 !important;
-      color:#EAF7F0 !important;
+      background:#126b3e !important;
+      color:#e4f8ee !important;
     }
-  
-    /* Palet konsisten putih, emerald, dan mint */
-    :root { color-scheme: light; }
-    body { background-color:#ffffff; }
-    .market-topbar { background:#087B57 !important; color:#ffffff !important; border-bottom:1px solid #A8DEC5 !important; }
-    header, header.sticky { background:#ffffff !important; border-color:#DDF3E7 !important; box-shadow:0 3px 14px rgba(7,91,66,.08) !important; }
-    header nav .nav-link, header.sticky nav .nav-link, header.sticky nav .nav-link span { color:#075B42 !important; }
-    header nav .nav-link:hover, header.sticky .nav-link:hover { color:#13865F !important; background:#EAF7F0 !important; }
-    header nav > a:first-child span span { color:#13865F !important; }
-    #menuBtn { color:#075B42 !important; border-color:#A8DEC5 !important; background:#ffffff !important; }
-    #navMenu, header.sticky #navMenu { background:#ffffff !important; border-color:#DDF3E7 !important; }
-    .market-search { border-color:#A8DEC5 !important; }
-    .market-search button, header.sticky .market-search button { background:#087B57 !important; color:#ffffff !important; border-color:#087B57 !important; }
-    .market-search button:hover { background:#075B42 !important; }
-    #cartButton, header.sticky #cartButton { background:#ffffff !important; color:#075B42 !important; border:1px solid #A8DEC5 !important; }
-    #cartButton #cartCount, header.sticky #cartButton #cartCount { background:#087B57 !important; color:#ffffff !important; }
-    .market-chip { border-color:#A8DEC5 !important; background:#ffffff !important; color:#075B42 !important; }
-    .market-chip.active, .market-chip:hover { background:#DDF3E7 !important; border-color:#13865F !important; color:#064B38 !important; }
-    #produk, section.bg-slate-50 { background:#F1FAF5 !important; }
-    .market-card { border-color:#DDF3E7 !important; }
-    .market-card [class*="bg-burgundy-50"] { background:#EAF7F0 !important; }
-    .market-card [class*="bg-burgundy-500"] { background:#13865F !important; }
-    .market-card [class*="text-brand-600"] { color:#087B57 !important; }
-    .market-card button, button.bg-brand-500 { background:#087B57 !important; }
-    .market-card button:hover, button.bg-brand-500:hover { background:#075B42 !important; }
-    .bg-burgundy-50 { background:#EAF7F0 !important; }
-    .text-burgundy-900 { color:#053D2E !important; }
-    .border-burgundy-100 { border-color:#DDF3E7 !important; }
-    input:focus, textarea:focus, select:focus { border-color:#13865F !important; }
-    
+
+    /* Header navigasi putih dengan aksen hijau */
+    header.sticky { background:#ffffff !important; border-color:#d1fae5 !important; }
+    header.sticky nav a, header.sticky nav a span { color:#104b32 !important; }
+    header.sticky nav > a:first-child span:first-of-type { color:#104b32 !important; }
+    header.sticky nav > a:first-child span span { color:#16834a !important; }
+    header.sticky .nav-link:hover { color:#16834a !important; background:#ecfdf5 !important; }
+    header.sticky #navMenu { background:#ffffff; border-color:#d1fae5; }
+    header.sticky #menuBtn { color:#104b32; border-color:#a7f3d0; }
+    @media (max-width:640px) { header.sticky #navMenu { background:#ffffff; } }
   </style>
 </head>
 <body class="bg-white text-ink antialiased">
@@ -159,12 +140,9 @@
       <a href="#beranda" class="flex shrink-0 items-center gap-2">
         <img src="logo ummu ghazzal.png" alt="Logo UMMU GHAZZAL" class="h-10 w-10 rounded-xl object-contain"/>
         <span class="leading-tight">
-          <span class="leading-tight" style="opacity:1 !important;">
-  <span class="block text-sm font-extrabold tracking-wide"
-        style="color:#075B42 !important; opacity:1 !important;">UMMU GHAZZAL</span>
-  <span class="block text-[10px] font-bold tracking-[.22em]"
-        style="color:#13865F !important; opacity:1 !important;">FROZENFOOD</span>
-</span>
+          <span class="block text-sm font-extrabold tracking-wide text-slate-900">UMMU GHAZZAL</span>
+          <span class="block text-[10px] font-bold tracking-[.22em] text-brand-600">FROZENFOOD</span>
+        </span>
       </a>
       <div class="market-search-wrap order-last w-full flex-1 md:order-none md:mx-5 md:min-w-[220px]">
         <form id="marketSearchForm" class="market-search flex overflow-hidden rounded-lg border-2 border-brand-500 bg-white">
@@ -181,7 +159,7 @@
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#keunggulan">Keunggulan</a>
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#cara-pesan">Cara Pesan</a>
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#kontak">Kontak</a>
-         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="admin">Login</a>
+        <a href="akun.html" class="nav-link rounded-lg px-3 py-2 text-sm font-extrabold text-white" style="background:#F9F6EE;border:1px solid #F9F6EE">Daftar / Login</a>
       </div>
       <button id="cartButton" type="button" onclick="openCheckout()" class="flex shrink-0 items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600">
         <span>🛒 Keranjang</span>
@@ -341,13 +319,13 @@
           <legend class="text-sm font-extrabold text-slate-900">Pilih kurir instan</legend>
           <div class="mt-3 grid gap-3 sm:grid-cols-3">
             <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 p-3 text-sm font-semibold hover:border-brand-400">
-              <input type="radio" name="courier" value="GoSend (Gojek)" required class="accent-burgundy-600"> GoSend
+              <input type="radio" name="courier" value="GoSend (Gojek)" required class="accent-emerald-600"> GoSend
             </label>
             <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 p-3 text-sm font-semibold hover:border-brand-400">
-              <input type="radio" name="courier" value="GrabExpress" class="accent-burgundy-600"> GrabExpress
+              <input type="radio" name="courier" value="GrabExpress" class="accent-emerald-600"> GrabExpress
             </label>
             <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 p-3 text-sm font-semibold hover:border-brand-400">
-              <input type="radio" name="courier" value="Maxim" class="accent-burgundy-600"> Maxim
+              <input type="radio" name="courier" value="Maxim" class="accent-emerald-600"> Maxim
             </label>
           </div>
         </fieldset>
@@ -358,7 +336,7 @@
 
         <div class="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row">
           <button type="button" onclick="closeCheckout()" class="rounded-full border border-slate-200 px-6 py-3 font-bold text-slate-600 hover:bg-slate-50">Lanjut Belanja</button>
-          <button type="submit" class="flex-1 rounded-full bg-brand-500 px-6 py-3 font-extrabold text-white shadow-lg shadow-rose-100 hover:bg-brand-600">Konfirmasi Pesanan via WhatsApp ↗</button>
+          <button type="submit" class="flex-1 rounded-full bg-brand-500 px-6 py-3 font-extrabold text-white shadow-lg shadow-mint-100 hover:bg-brand-600">Konfirmasi Pesanan via WhatsApp ↗</button>
         </div>
       </form>
       <p class="mt-4 text-xs leading-5 text-slate-400">Rincian pesanan dikirim ke WhatsApp toko. Ongkir dan ketersediaan kurir dikonfirmasi admin sebelum pesanan diproses.</p>
