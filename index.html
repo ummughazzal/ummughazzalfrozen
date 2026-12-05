@@ -91,6 +91,7 @@
       <div id="navMenu" class="order-last hidden w-full flex-col gap-1 border-t border-emerald-100 bg-white pt-2 md:order-none md:flex md:w-auto md:flex-row md:items-center md:gap-4 md:border-0 md:bg-transparent md:p-0">
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#beranda">Beranda</a>
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="produk.html">Produk</a>
+        <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#keunggulan">Keunggulan</a>
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#cara-pesan">Cara Pesan</a>
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#kontak">Kontak</a>
         <a id="accountNavLink" href="akun.html" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-extrabold text-[#126b3e] hover:bg-emerald-100">Daftar / Login</a>
@@ -158,11 +159,16 @@
 
     <section id="produk" class="bg-slate-50 py-14 sm:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="rounded-2xl border border-emerald-100 bg-white p-8 text-center shadow-sm sm:p-12">
-          <span class="text-xs font-extrabold uppercase tracking-[.22em] text-brand-600">Etalase toko</span>
-          <h2 class="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">Jelajahi Semua Produk Kami</h2>
-          <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-500">Temukan nugget, dimsum, sosis, camilan, dan aneka frozen food lainnya di halaman katalog produk.</p>
-          <a href="produk.html" class="mt-6 inline-flex items-center justify-center rounded-lg bg-brand-500 px-7 py-3 font-extrabold text-white shadow-md hover:bg-brand-600">Lihat Semua Produk →</a>
+        <div class="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-[.22em] text-brand-600">Etalase toko</span>
+            <h2 class="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">Produk Unggulan Kami</h2>
+            <p class="mt-2 max-w-xl text-sm leading-6 text-slate-500">Pilihan frozen food favorit yang tersedia di UMMU GHAZZAL FROZENFOOD.</p>
+          </div>
+          <a href="produk.html" class="inline-flex w-fit items-center justify-center rounded-lg border border-emerald-200 bg-white px-5 py-3 text-sm font-extrabold text-brand-700 hover:bg-emerald-50">Lihat Semua Produk →</a>
+        </div>
+        <div id="homeFeaturedGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+          <div class="col-span-full rounded-xl border border-emerald-100 bg-white p-8 text-center text-sm text-slate-500">Memuat produk unggulan...</div>
         </div>
       </div>
     </section>
@@ -279,6 +285,63 @@
     try { cart = JSON.parse(localStorage.getItem('ummuGhazzalCart') || '{}') || {}; } catch { cart = {}; }
     function saveCart() { localStorage.setItem('ummuGhazzalCart', JSON.stringify(cart)); }
 
+    const escapeHomeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    window.homeFeaturedProducts = [];
+
+    async function loadHomeFeaturedProducts() {
+      const grid = document.getElementById('homeFeaturedGrid');
+      if (!grid) return;
+      const { data, error } = await supabaseClient
+        .from('products')
+        .select('id,name,description,price,stock,unit,image_url,is_featured,categories(name)')
+        .eq('is_active', true)
+        .eq('is_featured', true)
+        .order('name')
+        .limit(4);
+
+      if (error) {
+        grid.innerHTML = '<div class="col-span-full rounded-xl border border-amber-200 bg-white p-6 text-center text-sm text-slate-500">Produk unggulan belum dapat dimuat. Silakan buka halaman katalog untuk melihat produk.</div>';
+        console.warn('Gagal memuat produk unggulan:', error.message);
+        return;
+      }
+
+      window.homeFeaturedProducts = data || [];
+      if (!data?.length) {
+        grid.innerHTML = '<div class="col-span-full rounded-xl border border-emerald-100 bg-white p-8 text-center"><p class="font-bold text-slate-700">Belum ada produk unggulan.</p><p class="mt-1 text-sm text-slate-500">Tandai produk sebagai “Unggulan” dari pengelolaan katalog agar tampil di beranda.</p><a href="produk.html" class="mt-4 inline-flex rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-bold text-white">Lihat Katalog</a></div>';
+        return;
+      }
+
+      grid.innerHTML = data.map(p => `
+        <article class="overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <a href="produk.html" class="block">
+            <div class="relative aspect-square overflow-hidden bg-emerald-50">
+              <img src="${escapeHomeHtml(p.image_url || 'https://placehold.co/600x600/ecfdf5/104b32?text=UMMU+GHAZZAL')}" alt="${escapeHomeHtml(p.name)}" loading="lazy" class="h-full w-full object-cover"/>
+              <span class="absolute left-2 top-2 rounded bg-amber-400 px-2 py-1 text-[10px] font-extrabold text-amber-950">Produk Unggulan</span>
+            </div>
+          </a>
+          <div class="p-3 sm:p-4">
+            <h3 class="line-clamp-2 min-h-10 text-xs font-bold leading-5 text-slate-800 sm:text-sm">${escapeHomeHtml(p.name)}</h3>
+            <p class="mt-2 text-base font-extrabold text-brand-600 sm:text-lg">${rupiah(p.price)}</p>
+            <p class="mt-1 text-[11px] text-slate-500">Stok: ${Number(p.stock || 0)} ${escapeHomeHtml(p.unit || 'pcs')}</p>
+            <button type="button" data-home-add="${escapeHomeHtml(p.id)}" ${Number(p.stock || 0) <= 0 ? 'disabled' : ''} class="mt-3 w-full rounded-lg bg-brand-500 px-3 py-2.5 text-xs font-extrabold text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50">${Number(p.stock || 0) <= 0 ? 'Stok Habis' : '+ Keranjang'}</button>
+          </div>
+        </article>`).join('');
+    }
+
+    function addHomeFeaturedToCart(productId) {
+      const product = window.homeFeaturedProducts.find(p => p.id === productId);
+      if (!product || Number(product.stock || 0) <= Number(cart[productId] || 0)) {
+        alert('Jumlah yang dipilih melebihi stok tersedia.');
+        return;
+      }
+      cart[productId] = (cart[productId] || 0) + 1;
+      saveCart();
+      updateCartDisplay();
+      const button = document.getElementById('cartButton');
+      button.classList.add('ring-4','ring-emerald-200');
+      setTimeout(() => button.classList.remove('ring-4','ring-emerald-200'), 500);
+    }
+
     function updateCartDisplay() {
       const count = Object.values(cart).reduce((sum, qty) => sum + Number(qty || 0), 0);
       document.getElementById('cartCount').textContent = count;
@@ -287,7 +350,7 @@
         ? entries.map(([key, qty]) => `
           <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3">
             <div class="min-w-0">
-              <p class="font-bold text-slate-800">${key}</p>
+              <p class="font-bold text-slate-800">${escapeHomeHtml((window.homeFeaturedProducts || []).find(p => p.id === key)?.name || key)}</p>
               <p class="text-xs text-slate-500">Jumlah: ${qty}</p>
             </div>
             <div class="flex shrink-0 items-center gap-2">
@@ -339,7 +402,13 @@
       window.location.href = q ? `produk.html?q=${encodeURIComponent(q)}` : 'produk.html';
     });
 
+    document.getElementById('homeFeaturedGrid')?.addEventListener('click', event => {
+      const button = event.target.closest('[data-home-add]');
+      if (button) addHomeFeaturedToCart(button.dataset.homeAdd);
+    });
+
     (async () => {
+      loadHomeFeaturedProducts();
       const { data: { session } } = await supabaseClient.auth.getSession();
       const navLink = document.getElementById('accountNavLink');
       if (session?.user) {
