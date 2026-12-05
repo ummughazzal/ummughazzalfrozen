@@ -96,9 +96,10 @@
       <div id="navMenu" class="order-last hidden w-full flex-col gap-1 border-t border-emerald-100 bg-white pt-2 md:order-none md:flex md:w-auto md:flex-row md:items-center md:gap-4 md:border-0 md:bg-transparent md:p-0">
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="index.html#beranda">Beranda</a>
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold text-brand-700" href="produk.html">Produk</a>
+        <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="index.html#keunggulan">Keunggulan</a>
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="index.html#cara-pesan">Cara Pesan</a>
         <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="index.html#kontak">Kontak</a>
-        <a id="accountNavLink" href="akun.html" class="rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm font-extrabold text-[#126b3e] shadow-sm transition hover:bg-emerald-50">Daftar / Login</a>
+        <a id="accountNavLink" href="akun.html" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-extrabold text-[#126b3e] hover:bg-emerald-100">Daftar / Login</a>
       </div>
       <button id="cartButton" type="button" onclick="openCheckout()" class="flex shrink-0 items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600">
         <span>🛒 Keranjang</span>
@@ -150,13 +151,14 @@
     </section>
   </main>
 
+  <!-- Modal Keranjang & Checkout (Wajib Login + Profil Otomatis) -->
   <div id="checkoutModal" class="fixed inset-0 z-[60] hidden overflow-y-auto bg-slate-950/60 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
     <div class="mx-auto my-4 max-w-2xl rounded-3xl bg-white p-5 shadow-2xl sm:my-10 sm:p-8">
       <div class="flex items-start justify-between gap-4">
         <div>
           <p class="text-xs font-extrabold uppercase tracking-widest text-brand-600">Pemesanan online</p>
           <h2 id="checkoutTitle" class="mt-1 text-2xl font-extrabold text-slate-900">Keranjang & Checkout</h2>
-          <p class="mt-2 text-sm text-slate-500">Data pembeli diambil otomatis dari profil akun dan pesanan disimpan ke Supabase.</p>
+          <p class="mt-2 text-sm text-slate-500">Data pembeli diambil otomatis dari akun Anda dan pesanan disimpan ke sistem.</p>
         </div>
         <button type="button" onclick="closeCheckout()" class="rounded-xl border border-slate-200 px-3 py-2 text-xl text-slate-500" aria-label="Tutup">×</button>
       </div>
@@ -169,14 +171,16 @@
         </div>
       </div>
 
+      <!-- Pemberitahuan jika belum login -->
       <div id="guestCheckoutPrompt" class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-[#104b32]">
         <p class="font-extrabold">Login akun diperlukan untuk checkout</p>
-        <p class="mt-1 text-xs leading-5 text-slate-600">Keranjang Anda tetap tersimpan. Silakan login atau daftar akun agar data pembeli terisi otomatis dan pesanan terikat pada akun Anda.</p>
-        <a href="akun.html?redirect=checkout" class="mt-3 inline-flex items-center justify-center rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-brand-600">
+        <p class="mt-1 text-xs leading-5 text-slate-600">Keranjang belanja Anda sudah aman tersimpan. Silakan login atau daftar akun agar data pembeli terisi otomatis dan pesanan terikat pada akun Anda.</p>
+        <a id="loginRedirectBtn" href="akun.html?redirect=checkout" class="mt-3 inline-flex items-center justify-center rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-brand-600">
           Login / Daftar untuk Checkout →
         </a>
       </div>
 
+      <!-- Form Checkout saat Sudah Login -->
       <form id="checkoutForm" class="mt-6 hidden space-y-4">
         <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-slate-700">
           <div class="flex items-center justify-between gap-2">
@@ -225,7 +229,7 @@
           <button id="submitOrderBtn" type="submit" class="flex-1 rounded-full bg-brand-500 px-6 py-3 font-extrabold text-white shadow-lg shadow-emerald-100 hover:bg-brand-600">Simpan Pesanan & Konfirmasi WhatsApp ↗</button>
         </div>
       </form>
-      <p class="mt-4 text-xs leading-5 text-slate-400">Pesanan tersimpan otomatis pada akun Anda dan terhubung dengan konfirmasi WhatsApp toko.</p>
+      <p class="mt-4 text-xs leading-5 text-slate-400">Pesanan tersimpan otomatis pada riwayat akun Anda dan terhubung dengan konfirmasi WhatsApp toko.</p>
     </div>
   </div>
 
@@ -263,23 +267,16 @@
     let products = [];
     let activeCategory = 'Semua';
     let searchTerm = '';
+    let currentSession = null;
     let cart = {};
     try { cart = JSON.parse(localStorage.getItem('ummuGhazzalCart') || '{}') || {}; } catch { cart = {}; }
 
     function saveCart() { localStorage.setItem('ummuGhazzalCart', JSON.stringify(cart)); }
     function categoryName(product) { return product.categories?.name || 'Tanpa kategori'; }
 
-    function generateOrderNumber() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      return `UGF-${y}${m}${d}-${rand}`;
-    }
-
     async function syncAuthState() {
       const { data: { session } } = await supabaseClient.auth.getSession();
+      currentSession = session;
       const navLink = document.getElementById('accountNavLink');
       if (session?.user) {
         navLink.textContent = 'Akun Saya';
@@ -479,62 +476,52 @@
         return;
       }
 
-      const customerName = document.getElementById('customerName').value.trim();
-      const customerPhone = document.getElementById('customerPhone').value.trim();
-      const deliveryAddress = document.getElementById('customerAddress').value.trim();
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
       const note = document.getElementById('customerNote').value.trim();
       const subtotal = items.reduce((sum, p) => sum + Number(p.price) * Number(cart[p.id]), 0);
-      const orderNumber = generateOrderNumber();
 
       const submitBtn = document.getElementById('submitOrderBtn');
       submitBtn.disabled = true;
       submitBtn.textContent = 'Menyimpan pesanan...';
 
+      const orderItemsPayload = items.map(p => ({
+        product_id: p.id,
+        name: p.name,
+        price: Number(p.price),
+        qty: Number(cart[p.id]),
+        subtotal: Number(p.price) * Number(cart[p.id])
+      }));
+
       const { data: savedOrder, error } = await supabaseClient
         .from('orders')
         .insert([{
-          order_number: orderNumber,
-          customer_id: session.user.id,
-          customer_name: customerName,
-          customer_phone: customerPhone,
-          delivery_address: deliveryAddress,
-          courier: courier.value,
-          notes: note || null,
-          total_amount: subtotal,
+          user_id: session.user.id,
+          nama_penerima: name,
+          no_whatsapp: phone,
+          alamat_pengiriman: address,
+          catatan: note || null,
+          kurir: courier.value,
+          items: orderItemsPayload,
+          total_harga: subtotal,
           status: 'Menunggu Konfirmasi'
         }])
-        .select('id, order_number')
+        .select('id')
         .single();
-
-      if (error) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Simpan Pesanan & Konfirmasi WhatsApp ↗';
-        alert('Gagal menyimpan pesanan: ' + error.message);
-        return;
-      }
-
-      if (savedOrder?.id) {
-        const orderItemsRows = items.map(p => ({
-          order_id: savedOrder.id,
-          product_id: p.id,
-          product_name: p.name,
-          quantity: Number(cart[p.id]),
-          price: Number(p.price),
-          subtotal: Number(p.price) * Number(cart[p.id])
-        }));
-        const { error: itemsError } = await supabaseClient.from('order_items').insert(orderItemsRows);
-        if (itemsError) {
-          console.warn('Catatan order_items:', itemsError.message);
-        }
-      }
 
       submitBtn.disabled = false;
       submitBtn.textContent = 'Simpan Pesanan & Konfirmasi WhatsApp ↗';
 
-      const finalOrderNo = savedOrder?.order_number || orderNumber;
+      if (error) {
+        alert('Gagal menyimpan pesanan ke sistem: ' + error.message);
+        return;
+      }
+
+      const orderCode = savedOrder?.id ? `#${String(savedOrder.id).slice(0, 8).toUpperCase()}` : '';
       const orderLines = items.map(p => `- ${p.name} x ${cart[p.id]} = ${rupiah(Number(p.price) * Number(cart[p.id]))}`);
       const message = [
-        `Halo UMMU GHAZZAL FROZENFOOD, saya ingin konfirmasi pesanan ${finalOrderNo}:`,
+        `Halo UMMU GHAZZAL FROZENFOOD, saya ingin konfirmasi pesanan ${orderCode}:`,
         '',
         ...orderLines,
         '',
@@ -542,9 +529,9 @@
         'Ongkir: Mohon konfirmasi admin terlebih dahulu',
         `Pilihan kurir: ${courier.value}`,
         '',
-        `Nama penerima: ${customerName}`,
-        `No. WhatsApp: ${customerPhone}`,
-        `Alamat pengiriman: ${deliveryAddress}`,
+        `Nama penerima: ${name}`,
+        `No. WhatsApp: ${phone}`,
+        `Alamat pengiriman: ${address}`,
         note ? `Catatan: ${note}` : '',
         '',
         'Mohon konfirmasi stok, ongkir, dan total pembayaran. Terima kasih.'
