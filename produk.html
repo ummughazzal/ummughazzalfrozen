@@ -392,38 +392,39 @@
     let cart = {};
     try { cart = JSON.parse(localStorage.getItem('ummuGhazzalCart') || '{}') || {}; } catch { cart = {}; }
 
-    let bannerItems = [];
+    // Slideshow banner menggunakan 4 foto khusus dari folder yang sama dengan file HTML.
+    const bannerItems = [
+      { image: 'banner-ummu-ghazzal-01-lezat-praktis.jpg', title: 'Lezat dan Praktis untuk Keluarga', description: 'Pilihan frozen food praktis untuk menemani hidangan keluarga.' },
+      { image: 'banner-ummu-ghazzal-02-frozen-food-pilihan.jpg', title: 'Aneka Frozen Food Pilihan', description: 'Temukan aneka frozen food favorit di UMMU GHAZZAL FROZENFOOD.' },
+      { image: 'banner-ummu-ghazzal-03-masak-mudah.jpg', title: 'Masak Jadi Lebih Mudah', description: 'Solusi praktis dapur Bunda, kapan saja dibutuhkan.' },
+      { image: 'banner-ummu-ghazzal-04-praktis-enak.jpg', title: 'Praktis, Enak, dan Menggugah Selera', description: 'Pilih produk favorit dan pesan dengan mudah.' }
+    ];
     let bannerIndex = 0;
     let bannerTimer = null;
 
     function renderProductBanner() {
-      const usable = products.filter(p => p.image_url && /^https?:\/\//i.test(p.image_url));
-      bannerItems = usable.slice(0, 4);
       const slides = document.getElementById('bannerSlides');
       const dots = document.getElementById('bannerDots');
-      if (!bannerItems.length) {
-        slides.innerHTML = '<div class="banner-slide is-active" style="background:linear-gradient(110deg,#16834a,#104b32)"></div>';
-        dots.innerHTML = '';
-        document.getElementById('bannerPrev').hidden = true;
-        document.getElementById('bannerNext').hidden = true;
-        return;
-      }
-      slides.innerHTML = bannerItems.map((p,i) => `<div class="banner-slide ${i===0?'is-active':''}" style="background-image:url(&quot;${escapeHtml(p.image_url)}&quot;)"></div>`).join('');
-      dots.innerHTML = bannerItems.map((p,i) => `<button type="button" class="${i===0?'active':''}" data-banner-index="${i}" aria-label="Tampilkan foto ${i+1}"></button>`).join('');
-      document.getElementById('bannerPrev').hidden = bannerItems.length < 2;
-      document.getElementById('bannerNext').hidden = bannerItems.length < 2;
+      slides.innerHTML = bannerItems.map((item, i) =>
+        `<div class="banner-slide ${i === 0 ? 'is-active' : ''}" style="background-image:url(\"${item.image}\")"></div>`
+      ).join('');
+      dots.innerHTML = bannerItems.map((item, i) =>
+        `<button type="button" class="${i === 0 ? 'active' : ''}" data-banner-index="${i}" aria-label="Tampilkan foto ${i + 1}"></button>`
+      ).join('');
+      document.getElementById('bannerPrev').hidden = false;
+      document.getElementById('bannerNext').hidden = false;
+      showBannerSlide(0);
       if (bannerTimer) clearInterval(bannerTimer);
-      if (bannerItems.length > 1) bannerTimer = setInterval(() => showBannerSlide((bannerIndex+1)%bannerItems.length), 4500);
+      bannerTimer = setInterval(() => showBannerSlide((bannerIndex + 1) % bannerItems.length), 4500);
     }
 
     function showBannerSlide(index) {
       if (!bannerItems.length) return;
       bannerIndex = (index + bannerItems.length) % bannerItems.length;
-      document.querySelectorAll('#bannerSlides .banner-slide').forEach((el,i) => el.classList.toggle('is-active',i===bannerIndex));
-      document.querySelectorAll('#bannerDots button').forEach((el,i) => el.classList.toggle('active',i===bannerIndex));
-      const product = bannerItems[bannerIndex];
-      document.getElementById('bannerTitle').textContent = product.name || 'Produk Frozen Food Pilihan';
-      document.getElementById('bannerDescription').textContent = product.description || 'Pilihan frozen food praktis untuk keluarga. Pesan sekarang melalui UMMU GHAZZAL FROZENFOOD.';
+      document.querySelectorAll('#bannerSlides .banner-slide').forEach((el, i) => el.classList.toggle('is-active', i === bannerIndex));
+      document.querySelectorAll('#bannerDots button').forEach((el, i) => el.classList.toggle('active', i === bannerIndex));
+      document.getElementById('bannerTitle').textContent = bannerItems[bannerIndex].title;
+      document.getElementById('bannerDescription').textContent = bannerItems[bannerIndex].description;
     }
 
     document.getElementById('bannerPrev').addEventListener('click', () => showBannerSlide(bannerIndex-1));
