@@ -528,27 +528,36 @@
         subtotal: Number(p.price) * Number(cart[p.id])
       }));
 
-      const { data: savedOrder, error } = await supabaseClient
-        .from('orders')
-        .insert([{
-          user_id: session.user.id,
-          nama_penerima: name,
-          no_whatsapp: phone,
-          alamat_pengiriman: address,
-          catatan: note || null,
-          kurir: courier.value,
-          items: orderItemsPayload,
-          total_harga: subtotal,
-          status: 'Menunggu Konfirmasi'
-        }])
-        .select('id')
-        .single();
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Simpan Pesanan & Konfirmasi WhatsApp ↗';
+      let savedOrder, error;
+      try {
+        const result = await supabaseClient
+          .from('orders')
+          .insert([{
+            user_id: session.user.id,
+            customer_name: name,
+            nama_penerima: name,
+            no_whatsapp: phone,
+            alamat_pengiriman: address,
+            catatan: note || null,
+            kurir: courier.value,
+            items: orderItemsPayload,
+            total_harga: subtotal,
+            status: 'Menunggu Konfirmasi'
+          }])
+          .select('id')
+          .single();
+        savedOrder = result.data;
+        error = result.error;
+      } catch (requestError) {
+        error = requestError;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Simpan Pesanan & Konfirmasi WhatsApp ↗';
+      }
 
       if (error) {
-        alert('Gagal menyimpan pesanan ke sistem: ' + error.message);
+        console.error('Checkout gagal:', error);
+        alert('Gagal menyimpan pesanan ke sistem: ' + (error.message || 'Terjadi kesalahan jaringan.'));
         return;
       }
 
