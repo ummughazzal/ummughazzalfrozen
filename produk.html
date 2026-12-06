@@ -492,125 +492,103 @@
 
     document.getElementById('checkoutForm').addEventListener('submit', async event => {
       event.preventDefault();
+      const session = await syncAuthState();
+      if (!session?.user) {
+        alert('Silakan login terlebih dahulu untuk menyelesaikan checkout.');
+        window.location.href = 'akun.html?redirect=checkout';
+        return;
+      }
 
-      // Buka tab kosong saat klik submit masih dianggap interaksi pengguna,
-      // sehingga browser tidak memblokir WhatsApp setelah proses async selesai.
-      let whatsappTab = null;
-      try { whatsappTab = window.open('about:blank', '_blank'); } catch (_) {}
+      const items = products.filter(p => cart[p.id]);
+      if (!items.length) {
+        alert('Keranjang masih kosong.');
+        return;
+      }
+      const courier = document.querySelector('input[name="courier"]:checked');
+      if (!courier) {
+        alert('Silakan pilih kurir pengiriman.');
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const note = document.getElementById('customerNote').value.trim();
+      const subtotal = items.reduce((sum, p) => sum + Number(p.price) * Number(cart[p.id]), 0);
 
       const submitBtn = document.getElementById('submitOrderBtn');
-      const resetButton = () => {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Simpan Pesanan & Konfirmasi WhatsApp ↗';
-      };
-      const closeWhatsAppTab = () => {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Menyimpan pesanan...';
+
+      // Siapkan tab WhatsApp sebelum proses async agar tidak diblokir browser.
+      // Tab hanya diarahkan ke WhatsApp setelah pesanan berhasil disimpan.
+      const whatsappTab = window.open('about:blank', '_blank');
+
+      const orderItemsPayload = items.map(p => ({
+        product_id: p.id,
+        name: p.name,
+        price: Number(p.price),
+        qty: Number(cart[p.id]),
+        subtotal: Number(p.price) * Number(cart[p.id])
+      }));
+
+      const { data: savedOrder, error } = await supabaseClient
+        .from('orders')
+        .insert([{
+          user_id: session.user.id,
+          nama_penerima: name,
+          no_whatsapp: phone,
+          customer_phone: phone,
+          alamat_pengiriman: address,
+          catatan: note || null,
+          kurir: courier.value,
+          items: orderItemsPayload,
+          total_harga: subtotal,
+          status: 'Menunggu Konfirmasi'
+        }])
+        .select('id')
+        .single();
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Simpan Pesanan & Konfirmasi WhatsApp ↗';
+
+      if (error) {
         if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
-      };
+        alert('Gagal menyimpan pesanan ke sistem: ' + error.message);
+        return;
+      }
 
-      try {
-        const session = await syncAuthState();
-        if (!session?.user) {
-          closeWhatsAppTab();
-          alert('Silakan login terlebih dahulu untuk menyelesaikan checkout.');
-          window.location.href = 'akun.html?redirect=checkout';
-          return;
-        }
+      const orderCode = savedOrder?.id ? `#${String(savedOrder.id).slice(0, 8).toUpperCase()}` : '';
+      const orderLines = items.map(p => `- ${p.name} x ${cart[p.id]} = ${rupiah(Number(p.price) * Number(cart[p.id]))}`);
+      const message = [
+        `Halo UMMU GHAZZAL FROZENFOOD, saya ingin konfirmasi pesanan ${orderCode}:`,
+        '',
+        ...orderLines,
+        '',
+        `Subtotal produk: ${rupiah(subtotal)}`,
+        'Ongkir: Mohon konfirmasi admin terlebih dahulu',
+        `Pilihan kurir: ${courier.value}`,
+        '',
+        `Nama penerima: ${name}`,
+        `No. WhatsApp: ${phone}`,
+        `Alamat pengiriman: ${address}`,
+        note ? `Catatan: ${note}` : '',
+        '',
+        'Mohon konfirmasi stok, ongkir, dan total pembayaran. Terima kasih.'
+      ].filter(Boolean).join('\n');
 
-        const items = products.filter(p => Number(cart[p.id]) > 0);
-        if (!items.length) {
-          closeWhatsAppTab();
-          alert('Keranjang masih kosong.');
-          return;
-        }
-        const courier = document.querySelector('input[name="courier"]:checked');
-        if (!courier) {
-          closeWhatsAppTab();
-          alert('Silakan pilih kurir pengiriman.');
-          return;
-        }
+      cart = {};
+      saveCart();
+      updateCartDisplay();
+      closeCheckout();
 
-        const name = document.getElementById('customerName').value.trim();
-        const phone = document.getElementById('customerPhone').value.trim();
-        const address = document.getElementById('customerAddress').value.trim();
-        const note = document.getElementById('customerNote').value.trim();
-        if (!name || !phone || !address) {
-          closeWhatsAppTab();
-          alert('Nama penerima, nomor WhatsApp, dan alamat wajib diisi.');
-          return;
-        }
-        const subtotal = items.reduce((sum, p) => sum + Number(p.price) * Number(cart[p.id]), 0);
-        const orderItemsPayload = items.map(p => ({
-          product_id: p.id,
-          name: p.name,
-          price: Number(p.price),
-          qty: Number(cart[p.id]),
-          subtotal: Number(p.price) * Number(cart[p.id])
-        }));
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Menyimpan pesanan...';
-
-        // Jangan gunakan .select().single(): SELECT policy/RLS dapat membuat
-        // checkout tampak gagal meskipun INSERT sebenarnya diizinkan.
-        const { error } = await supabaseClient
-          .from('orders')
-          .insert([{
-            user_id: session.user.id,
-            customer_name: name,
-            nama_penerima: name,
-            no_whatsapp: phone,
-            alamat_pengiriman: address,
-            catatan: note || null,
-            kurir: courier.value,
-            items: orderItemsPayload,
-            total_harga: subtotal,
-            status: 'Menunggu Konfirmasi'
-          }]);
-
-        if (error) {
-          console.error('Checkout gagal menyimpan ke Supabase:', error);
-          closeWhatsAppTab();
-          alert('Pesanan belum tersimpan ke sistem. Detail: ' + (error.message || 'Kesalahan database/RLS.'));
-          return;
-        }
-
-        const orderCode = `WEB-${Date.now().toString().slice(-8)}`;
-        const orderLines = items.map(p => `- ${p.name} x ${cart[p.id]} = ${rupiah(Number(p.price) * Number(cart[p.id]))}`);
-        const message = [
-          `Halo UMMU GHAZZAL FROZENFOOD, saya ingin konfirmasi pesanan ${orderCode}:`,
-          '',
-          ...orderLines,
-          '',
-          `Subtotal produk: ${rupiah(subtotal)}`,
-          'Ongkir: Mohon konfirmasi admin terlebih dahulu',
-          `Pilihan kurir: ${courier.value}`,
-          '',
-          `Nama penerima: ${name}`,
-          `No. WhatsApp: ${phone}`,
-          `Alamat pengiriman: ${address}`,
-          note ? `Catatan: ${note}` : '',
-          '',
-          'Mohon konfirmasi stok, ongkir, dan total pembayaran. Terima kasih.'
-        ].filter(Boolean).join('\n');
-
-        cart = {};
-        saveCart();
-        updateCartDisplay();
-        closeCheckout();
-
-        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-        if (whatsappTab && !whatsappTab.closed) {
-          whatsappTab.location.href = whatsappUrl;
-        } else {
-          // Fallback jika browser tetap memblokir tab baru.
-          window.location.href = whatsappUrl;
-        }
-      } catch (checkoutError) {
-        console.error('Kesalahan proses checkout:', checkoutError);
-        closeWhatsAppTab();
-        alert('Checkout mengalami kendala: ' + (checkoutError.message || 'Periksa koneksi internet lalu coba kembali.'));
-      } finally {
-        resetButton();
+      // Buka WhatsApp hanya setelah insert Supabase sukses.
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      if (whatsappTab && !whatsappTab.closed) {
+        whatsappTab.location.href = whatsappUrl;
+      } else {
+        // Fallback jika browser memblokir tab baru.
+        window.location.href = whatsappUrl;
       }
     });
 
