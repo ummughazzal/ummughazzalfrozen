@@ -406,7 +406,7 @@
       const slides = document.getElementById('bannerSlides');
       const dots = document.getElementById('bannerDots');
       slides.innerHTML = bannerItems.map((item, i) =>
-        `<div class="banner-slide ${i === 0 ? 'is-active' : ''}" style="background-image:url(\"${item.image}\")"></div>`
+        `<div class="banner-slide ${i === 0 ? 'is-active' : ''}" style="background-image:url('${item.image}')"></div>`
       ).join('');
       dots.innerHTML = bannerItems.map((item, i) =>
         `<button type="button" class="${i === 0 ? 'active' : ''}" data-banner-index="${i}" aria-label="Tampilkan foto ${i + 1}"></button>`
