@@ -543,9 +543,15 @@
           alamat_pengiriman: address,
           delivery_address: address,
           catatan: note || null,
+          customer_note: note || null,
+          notes: note || null,
           kurir: courier.value,
           courier: courier.value,
           items: orderItemsPayload,
+          subtotal: subtotal,
+          shipping_cost: 0,
+          total: subtotal,
+          total_amount: subtotal,
           total_harga: subtotal,
           status: 'Menunggu Konfirmasi'
         }])
