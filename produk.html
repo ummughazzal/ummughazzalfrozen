@@ -552,8 +552,8 @@
           shipping_cost: 0,
           total: subtotal,
           total_amount: subtotal,
-          total_harga: subtotal,
-          status: 'Menunggu Konfirmasi'
+          total_harga: subtotal
+          // status sengaja tidak dikirim agar memakai default database: 'baru'
         }])
         .select('id')
         .single();
@@ -594,10 +594,14 @@
       // Buka WhatsApp hanya setelah insert Supabase sukses.
       const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
       if (whatsappTab && !whatsappTab.closed) {
-        whatsappTab.location.href = whatsappUrl;
+        whatsappTab.location.replace(whatsappUrl);
       } else {
-        // Fallback jika browser memblokir tab baru.
-        window.location.href = whatsappUrl;
+        // Fallback jika browser menutup atau memblokir tab sementara.
+        const fallbackLink = document.createElement('a');
+        fallbackLink.href = whatsappUrl;
+        fallbackLink.target = '_blank';
+        fallbackLink.rel = 'noopener noreferrer';
+        fallbackLink.click();
       }
     });
 
