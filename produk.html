@@ -72,71 +72,90 @@
     header.sticky #navMenu { background:#ffffff; border-color:#d1fae5; }
     header.sticky #menuBtn { color:#104b32; border-color:#a7f3d0; }
     @media (max-width:640px) { header.sticky #navMenu { background:#ffffff; } }
-  
-/* ===== Tampilan marketplace UMMU GHAZZAL ===== */
-body { background:#f0f5f1 !important; color:#17251f; }
-.market-topbar { background:#0d3b2c !important; color:#dceee5 !important; }
-header.sticky { background:rgba(255,255,255,.97) !important; border-color:#e2e9e4 !important; }
-header.sticky nav { min-height:78px; gap:14px; }
-header.sticky nav a, header.sticky nav a span { color:#17251f !important; }
-header.sticky nav > a:first-child img { width:42px;height:42px; }
-header.sticky .nav-link { border-radius:999px; padding:10px 15px; }
-header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { background:#e6f3eb !important; color:#145d3c !important; }
-.market-search { border:0 !important; border-radius:999px !important; background:#f1f5f2 !important; box-shadow:none !important; padding:4px; }
-.market-search input { background:transparent; padding-left:16px; }
-.market-search button { border-radius:999px !important; min-width:72px; }
-#accountNavLink { border-radius:999px !important; border-color:#dce7df !important; }
-#cartButton { border-radius:999px !important; background:#0d3b2c !important; color:#fff !important; border:0 !important; }
-#cartButton #cartCount { background:#f5c34b !important; color:#4b3510 !important; }
-.market-hero { position:relative; max-width:1276px; margin:26px auto 16px; height:350px; overflow:hidden; border-radius:30px; background:#123d2c; box-shadow:0 8px 28px rgba(24,55,39,.10); }
-.market-hero .hero-slide { object-fit:cover; }
-.market-hero:after { content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,39,27,.86) 0%,rgba(6,39,27,.62) 38%,rgba(6,39,27,.06) 78%);pointer-events:none; }
-.market-hero-copy { position:absolute;z-index:2;left:4%;top:50%;transform:translateY(-50%);max-width:520px;color:white; }
-.market-hero-copy h1 { font-size:clamp(30px,3.2vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.04em; }
-.market-hero-copy p { margin-top:18px;font-size:17px;color:#e5f0e9; }
-.market-hero-copy a { display:inline-flex;margin-top:22px;background:#f4bd45;color:#27311f;border-radius:999px;padding:13px 28px;font-weight:800; }
-.market-hero-controls { position:absolute;z-index:3;right:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:9px 13px;box-shadow:0 4px 14px #0002; }
-.market-hero-controls button { color:#26382e;font-weight:800; }
-.market-hero-controls .hero-dot { width:9px;height:9px;border-radius:50%;background:#c4d0c8; }
-.market-hero-controls .hero-dot.active { width:24px;background:#208453; }
-.market-benefits { max-width:1276px;margin:16px auto 0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid #dfe8e1;border-radius:22px;overflow:hidden; }
-.market-benefit { display:flex;align-items:center;gap:14px;padding:17px 22px;border-right:1px solid #dfe8e1; }
-.market-benefit:last-child { border-right:0; }
-.market-benefit-icon { display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;background:#e3f3e9;color:#176640;font-size:21px; }
-.market-benefit strong { display:block;font-size:15px;color:#1b3025; }
-.market-benefit small { display:block;margin-top:3px;color:#7b8980;font-size:12px; }
-#produk { background:#f0f5f1 !important; padding-top:50px !important; }
-.market-chip { border:1px solid #e0e8e2 !important; border-radius:999px !important; padding:11px 18px !important; color:#1c392b !important; }
-.market-chip.active,.market-chip:hover { background:#0d3b2c !important;color:white !important;border-color:#0d3b2c !important; }
-.market-card { border:1px solid #e3ebe5 !important;border-radius:20px !important;box-shadow:0 3px 12px rgba(25,55,38,.06) !important; }
-.market-card:hover { transform:translateY(-4px);box-shadow:0 12px 26px rgba(25,55,38,.12) !important; }
-.market-card .p-2\\.5, .market-card .sm\\:p-3 { padding:14px !important; }
-@media(max-width:767px) {
- header.sticky nav { gap:8px;padding-top:10px;padding-bottom:10px; }
- .market-hero { margin:14px 14px 12px;height:300px;border-radius:22px; }
- .market-hero-copy { left:22px;right:18px;max-width:85%; }
- .market-hero-copy h1 { font-size:30px; }
- .market-hero-copy p { font-size:14px;margin-top:12px; }
- .market-hero-copy a { margin-top:16px;padding:10px 20px;font-size:13px; }
- .market-benefits { margin:12px 14px 0;grid-template-columns:1fr;border-radius:18px; }
- .market-benefit { padding:12px 16px;border-right:0;border-bottom:1px solid #e4ebe5; }
- .market-benefit:last-child { border-bottom:0; }
- #produk { padding-top:34px !important; }
-}
-/* Menghilangkan warna tombol menu saat kondisi normal */
-.nav-link,
-.nav-link.active,
-.nav-link[aria-current="page"] {
-    background: transparent !important;
-    box-shadow: none !important;
-}
 
-/* Warna hijau mint hanya saat kursor diarahkan */
-.nav-link:hover {
-    background: #E7F8EE !important;
-    color: #187A43 !important;
-    border-radius: 25px;
-}
+    /* Marketplace light theme: putih, mint, dan hijau — hanya tampilan */
+    :root { color-scheme: light; }
+    body { background:#ffffff !important; color:#253044 !important; }
+    .market-topbar { background:#0b5133 !important; color:#d9f5e7 !important; border-bottom:1px solid rgba(134,217,179,.45) !important; }
+    header.sticky { background:#ffffff !important; border-color:#d1fae5 !important; box-shadow:0 5px 18px rgba(16,75,50,.07) !important; }
+    header nav { max-width:1200px !important; }
+    header nav > a:first-child img { background:#ffffff; }
+    header nav > a:first-child span span { color:#16834a !important; }
+    .market-search { background:#ffffff !important; border:1px solid #a7f3d0 !important; box-shadow:0 2px 8px rgba(16,75,50,.06) !important; }
+    .market-search input { background:#ffffff !important; color:#253044 !important; }
+    .market-search input::placeholder { color:#94a3a0 !important; }
+    .market-search button { background:#16834a !important; color:#ffffff !important; }
+    #accountNavLink, #cartButton { color:#126b3e !important; border-color:#a7f3d0 !important; background:#ffffff !important; box-shadow:0 2px 8px rgba(16,75,50,.06) !important; }
+    #cartButton #cartCount { background:#16834a !important; color:#ffffff !important; }
+    header.sticky nav a, header.sticky nav a span { color:#104b32 !important; }
+    header.sticky #navMenu { background:#ffffff !important; border-color:#d1fae5 !important; }
+    .market-main,.market-catalog { background:#f0fdf4 !important; min-height:70vh; }
+    .market-hero-grid { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(260px,.95fr); gap:14px; }
+    .market-promo { position:relative; overflow:hidden; min-height:196px; border-radius:18px; padding:25px 26px; background:linear-gradient(112deg,#34d399 0%,#16834a 58%,#104b32 100%); box-shadow:0 12px 30px rgba(16,75,50,.12); }
+    .market-promo:after { content:""; position:absolute; width:220px; height:220px; border-radius:50%; right:-45px; bottom:-135px; background:rgba(255,255,255,.13); }
+    .market-eyebrow { display:block; color:#d1fae5; font-size:10px; font-weight:800; letter-spacing:.18em; }
+    .market-promo h1 { max-width:680px; margin-top:9px; color:#ffffff; font-size:clamp(23px,3vw,36px); line-height:1.12; font-weight:800; letter-spacing:-.04em; }
+    .market-promo p { max-width:560px; margin-top:8px; color:#ecfdf5; font-size:13px; line-height:1.6; }
+    .market-cta { display:inline-flex; align-items:center; gap:10px; margin-top:17px; padding:9px 15px; border-radius:9px; background:#ffffff; color:#126b3e; font-size:12px; font-weight:800; }
+    .market-promo-dots { position:absolute; right:22px; bottom:20px; display:flex; gap:6px; }
+    .market-promo-dots span { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.48); }
+    .market-promo-dots span:first-child { width:22px; border-radius:9px; background:#ffffff; }
+    .market-benefits { display:flex; flex-direction:column; justify-content:center; gap:17px; padding:20px; border:1px solid #d1fae5; border-radius:18px; background:#ffffff; box-shadow:0 5px 18px rgba(16,75,50,.045); }
+    .market-benefit { display:flex; align-items:center; gap:12px; }
+    .market-benefit-icon { display:grid; flex:0 0 34px; width:34px; height:34px; place-items:center; border-radius:10px; background:#ecfdf5; color:#16834a; font-size:17px; font-weight:900; }
+    .market-benefit strong { display:block; color:#104b32; font-size:13px; }
+    .market-benefit small { display:block; margin-top:3px; color:#64756c; font-size:11px; }
+    .market-section-label { display:flex; align-items:center; gap:8px; margin-bottom:11px; color:#104b32; font-size:13px; font-weight:800; }
+    .market-label-mark { width:7px; height:18px; border-radius:5px; background:#16834a; }
+    .market-chip { border:1px solid #a7f3d0 !important; background:#ffffff !important; color:#166534 !important; transition:all .18s ease; }
+    .market-chip.active,.market-chip:hover { border-color:#16834a !important; background:#d1fae5 !important; color:#104b32 !important; }
+    .market-products-heading { color:#104b32; font-size:19px; font-weight:800; }
+    #productResultCount { color:#64756c !important; }
+    .market-sort { border:1px solid #a7f3d0; background:#ffffff; color:#253044; }
+    .market-card { border:1px solid #d1fae5 !important; border-radius:13px !important; background:#ffffff !important; box-shadow:0 3px 12px rgba(16,75,50,.055) !important; }
+    .market-card:hover { transform:translateY(-3px); border-color:#86d9b3 !important; box-shadow:0 10px 25px rgba(16,75,50,.11) !important; }
+    .market-card .relative.aspect-square { background:#ecfdf5 !important; }
+    .market-card h3 { color:#253044 !important; font-size:12px !important; line-height:1.45 !important; }
+    .market-card p { color:#64756c; }
+    .market-card p.text-brand-600 { color:#137342 !important; font-size:15px !important; }
+    .market-card .border-t { border-color:#ecfdf5 !important; }
+    .market-card button[data-add] { border-radius:7px; background:#16834a !important; color:#ffffff !important; }
+    .market-card button[data-add]:hover { background:#11613a !important; }
+    .market-card button[data-add]:disabled { background:#cbd5d1 !important; color:#64756c !important; }
+    footer { background:#ffffff !important; border-color:#d1fae5 !important; }
+    footer h3, footer a, footer .text-slate-900 { color:#104b32 !important; }
+    footer p, footer li, footer .text-slate-500, footer .text-slate-400 { color:#64756c !important; }
+
+    /* Slideshow banner memakai foto produk dari katalog Supabase */
+    .market-promo { min-height:260px !important; padding:0 !important; background:#104b32 !important; isolation:isolate; }
+    .banner-slides,.banner-shade { position:absolute; inset:0; }
+    .banner-slide { position:absolute; inset:0; opacity:0; background-size:cover; background-position:center; background-repeat:no-repeat; filter:none; transform:scale(1.025); transition:opacity .8s ease,transform 5s ease; }
+    .banner-slide.is-active { opacity:1; transform:scale(1); }
+    /* Lapisan hijau dibuat sangat tipis agar warna foto tetap alami dan tajam. */
+    .banner-shade { z-index:1; pointer-events:none; background:linear-gradient(90deg,rgba(8,59,40,.18) 0%,rgba(16,75,50,.07) 42%,rgba(16,75,50,0) 72%); }
+    .banner-copy { position:relative; z-index:2; max-width:690px; padding:30px 30px 48px; pointer-events:none; text-shadow:0 2px 8px rgba(0,0,0,.28); }
+    .banner-copy a { pointer-events:auto; text-shadow:none; }
+    .banner-copy h1 { max-width:650px; }
+    .banner-arrow { position:absolute; z-index:3; top:50%; transform:translateY(-50%); width:34px; height:34px; border:1px solid rgba(255,255,255,.6); border-radius:50%; background:rgba(255,255,255,.88); color:#104b32; font-size:25px; line-height:1; display:grid; place-items:center; cursor:pointer; }
+    .banner-arrow:hover { background:#d1fae5; }
+    .banner-prev { left:12px; }
+    .banner-next { right:12px; }
+    .market-promo-dots { z-index:3; right:22px; bottom:18px; }
+    .market-promo-dots button { width:8px; height:8px; padding:0; border:0; border-radius:9px; background:rgba(255,255,255,.55); cursor:pointer; transition:width .2s ease; }
+    .market-promo-dots button.active { width:23px; background:#fff; }
+    @media(max-width:767px) { .market-promo { min-height:230px !important; } .banner-copy { padding:24px 42px 45px 20px; } .banner-shade { background:linear-gradient(90deg,rgba(8,59,40,.22),rgba(16,75,50,.08) 48%,rgba(16,75,50,0)); } }
+    @media (max-width:767px) {
+      .market-hero-grid { grid-template-columns:1fr; }
+      .market-promo { min-height:205px; padding:22px 20px; }
+      .market-benefits { gap:13px; padding:15px; }
+      header nav { gap:8px !important; }
+      .market-search-wrap { order:3; }
+    }
+    @media (max-width:420px) {
+      .market-promo h1 { font-size:23px; }
+      .market-promo p { font-size:12px; }
+      .market-card button[data-add] { font-size:9px !important; padding:6px 7px !important; }
+    }
   </style>
 </head>
 <body class="bg-white text-ink antialiased">
@@ -203,50 +222,33 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
     </nav>
   </header>
 
-  <main>
-
-<section id="produkHero" class="market-hero">
-  <div id="homeHeroSlides" class="absolute inset-0">
-    <img data-hero-slide="0" class="hero-slide absolute inset-0 h-full w-full opacity-100 transition-opacity duration-700" src="images/bakso.jpg" alt="Pilihan frozen food" fetchpriority="high"/>
-    <img data-hero-slide="1" class="hero-slide absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700" src="images/beef.jpg" alt="Daging pilihan" loading="lazy"/>
-    <img data-hero-slide="2" class="hero-slide absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700" src="images/nugget.jpg" alt="Nugget" loading="lazy"/>
-    <img data-hero-slide="3" class="hero-slide absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700" src="images/kentang.jpg" alt="Kentang" loading="lazy"/>
-  </div>
-  <div class="market-hero-copy">
-    <h1>Lezat dan Praktis<br/>untuk Keluarga</h1>
-    <p>Pilihan frozen food praktis untuk menemani hidangan keluarga.</p>
-    <a href="#productGrid">Belanja sekarang</a>
-  </div>
-  <div class="market-hero-controls">
-    <button type="button" id="heroPrev" aria-label="Foto sebelumnya">‹</button>
-    <div id="heroDots" class="flex items-center gap-1.5">
-      <button type="button" class="hero-dot active" data-hero-go="0" aria-label="Slide 1"></button>
-      <button type="button" class="hero-dot" data-hero-go="1" aria-label="Slide 2"></button>
-      <button type="button" class="hero-dot" data-hero-go="2" aria-label="Slide 3"></button>
-      <button type="button" class="hero-dot" data-hero-go="3" aria-label="Slide 4"></button>
-    </div>
-    <button type="button" id="heroNext" aria-label="Foto berikutnya">›</button>
-  </div>
-</section>
-<div class="market-benefits">
-  <div class="market-benefit"><span class="market-benefit-icon">❄</span><span><strong>Produk pilihan</strong><small>Aneka frozen food untuk keluarga</small></span></div>
-  <div class="market-benefit"><span class="market-benefit-icon">♧</span><span><strong>Halal &amp; higienis</strong><small>Dipilih dengan mengutamakan kualitas</small></span></div>
-  <div class="market-benefit"><span class="market-benefit-icon">🚚</span><span><strong>Pengiriman praktis</strong><small>Kurir instan di area Makassar</small></span></div>
-</div>
-
-    <section id="produk" class="bg-slate-50 pt-2 pb-8 sm:pt-3 sm:pb-12">
+  <main class="market-main">
+    <section id="produk" class="market-catalog pt-5 pb-10 sm:pt-6 sm:pb-14">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-[.22em] text-brand-600">Etalase toko</span>
-            <h2 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">Temukan Produk Favoritmu</h2>
-            <p class="mt-2 text-sm text-slate-500">Pilih produk ke keranjang kapan saja. Login akun dilakukan saat proses checkout.</p>
+        <div class="market-hero-grid mb-5">
+          <div class="market-promo" id="productBanner" aria-label="Foto pilihan produk UMMU GHAZZAL FROZENFOOD">
+            <div id="bannerSlides" class="banner-slides">
+              <div class="banner-slide is-active" style="background:linear-gradient(110deg,#16834a,#104b32)"></div>
+            </div>
+            <div class="banner-shade"></div>
+            <div class="banner-copy">
+              <span class="market-eyebrow">UMMU GHAZZAL FROZENFOOD</span>
+              <h1 id="bannerTitle">Stok Frozen Food Favorit, Dapur Jadi Praktis!</h1>
+              <p id="bannerDescription">Temukan aneka frozen food pilihan untuk keluarga. Pilih produk, masukkan ke keranjang, dan pesan dengan mudah.</p>
+              <a href="#productGrid" class="market-cta">Belanja Sekarang <span aria-hidden="true">→</span></a>
+            </div>
+            <button type="button" class="banner-arrow banner-prev" id="bannerPrev" aria-label="Foto sebelumnya">‹</button>
+            <button type="button" class="banner-arrow banner-next" id="bannerNext" aria-label="Foto berikutnya">›</button>
+            <div class="market-promo-dots" id="bannerDots" aria-label="Navigasi foto"></div>
           </div>
-          <span class="w-fit rounded-lg bg-white px-3 py-2 text-xs font-semibold text-slate-500 shadow-sm">Harga dapat berubah sewaktu-waktu</span>
+          <div class="market-benefits">
+            <div class="market-benefit"><span class="market-benefit-icon">❄</span><div><strong>Produk Pilihan</strong><small>Aneka frozen food untuk keluarga</small></div></div>
+            <div class="market-benefit"><span class="market-benefit-icon">✓</span><div><strong>Halal & Higienis</strong><small>Dipilih dengan mengutamakan kualitas</small></div></div>
+            <div class="market-benefit"><span class="market-benefit-icon">🚚</span><div><strong>Pengiriman Praktis</strong><small>Kurir instan di area Makassar</small></div></div>
+          </div>
         </div>
-
-        <div class="mb-5 rounded-xl border border-emerald-100 bg-white p-4">
-          <div class="mb-3 flex items-center gap-2 text-sm font-extrabold text-slate-800"><span>▦</span> Kategori pilihan</div>
+        <div class="market-category-wrap mb-6">
+          <div class="market-section-label"><span class="market-label-mark"></span>Kategori produk</div>
           <div id="categoryFilters" class="flex flex-wrap gap-2">
             <button type="button" class="market-chip active rounded-full px-4 py-2 text-xs font-bold" data-category="Semua">Semua</button>
             <button type="button" class="market-chip rounded-full px-4 py-2 text-xs font-bold" data-category="Nugget">Nugget</button>
@@ -256,21 +258,16 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
             <button type="button" class="market-chip rounded-full px-4 py-2 text-xs font-bold" data-category="Camilan">Camilan</button>
           </div>
         </div>
-
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <p id="productResultCount" class="text-sm font-semibold text-slate-600">Produk pilihan</p>
-          <label class="flex items-center gap-2 text-xs font-semibold text-slate-500">Urutkan:
-            <select id="productSort" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500">
-              <option value="featured">Rekomendasi</option>
-              <option value="low">Harga terendah</option>
-              <option value="high">Harga tertinggi</option>
-              <option value="name">Nama A–Z</option>
+          <div><h2 class="market-products-heading">Semua produk</h2><p id="productResultCount" class="mt-1 text-xs text-slate-400">Memuat katalog produk...</p></div>
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-300">Urutkan:
+            <select id="productSort" class="market-sort rounded-xl px-3 py-2 text-sm outline-none">
+              <option value="featured">Paling relevan</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option>
             </select>
           </label>
         </div>
-
-        <div id="productGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-          <div class="col-span-full rounded-xl bg-white p-8 text-center text-sm text-slate-500">Memuat katalog produk...</div>
+        <div id="productGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+          <div class="col-span-full rounded-xl p-8 text-center text-sm text-slate-400">Memuat katalog produk...</div>
         </div>
       </div>
     </section>
@@ -382,24 +379,6 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
   </footer>
 
   <script>
-
-    // Slider hero marketplace (hanya mengatur tampilan gambar, tidak menyentuh Supabase).
-    (() => {
-      const slides = [...document.querySelectorAll('#homeHeroSlides [data-hero-slide]')];
-      if (!slides.length) return;
-      const dots = [...document.querySelectorAll('[data-hero-go]')];
-      let current = 0;
-      const show = index => {
-        current = (index + slides.length) % slides.length;
-        slides.forEach((slide, i) => slide.style.opacity = i === current ? '1' : '0');
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
-      };
-      document.getElementById('heroPrev')?.addEventListener('click', () => show(current - 1));
-      document.getElementById('heroNext')?.addEventListener('click', () => show(current + 1));
-      dots.forEach(dot => dot.addEventListener('click', () => show(Number(dot.dataset.heroGo))));
-      window.setInterval(() => show(current + 1), 5000);
-    })();
-
     const SUPABASE_URL = "https://popwnngbxfawfvvwrmws.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_r85hPGd5PZI3mC5nM8P9bA_3SpsY27a";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -413,6 +392,48 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
     let currentSession = null;
     let cart = {};
     try { cart = JSON.parse(localStorage.getItem('ummuGhazzalCart') || '{}') || {}; } catch { cart = {}; }
+
+    // Slideshow banner menggunakan 4 foto khusus dari folder yang sama dengan file HTML.
+    const bannerItems = [
+      { image: 'banner-ummu-ghazzal-01-lezat-praktis.jpg', title: 'Lezat dan Praktis untuk Keluarga', description: 'Pilihan frozen food praktis untuk menemani hidangan keluarga.' },
+      { image: 'banner-ummu-ghazzal-02-frozen-food-pilihan.jpg', title: 'Aneka Frozen Food Pilihan', description: 'Temukan aneka frozen food favorit di UMMU GHAZZAL FROZENFOOD.' },
+      { image: 'banner-ummu-ghazzal-03-masak-mudah.jpg', title: 'Masak Jadi Lebih Mudah', description: 'Solusi praktis dapur Bunda, kapan saja dibutuhkan.' },
+      { image: 'banner-ummu-ghazzal-04-praktis-enak.jpg', title: 'Praktis, Enak, dan Menggugah Selera', description: 'Pilih produk favorit dan pesan dengan mudah.' }
+    ];
+    let bannerIndex = 0;
+    let bannerTimer = null;
+
+    function renderProductBanner() {
+      const slides = document.getElementById('bannerSlides');
+      const dots = document.getElementById('bannerDots');
+      slides.innerHTML = bannerItems.map((item, i) =>
+        `<div class="banner-slide ${i === 0 ? 'is-active' : ''}" style="background-image:url('${item.image}')"></div>`
+      ).join('');
+      dots.innerHTML = bannerItems.map((item, i) =>
+        `<button type="button" class="${i === 0 ? 'active' : ''}" data-banner-index="${i}" aria-label="Tampilkan foto ${i + 1}"></button>`
+      ).join('');
+      document.getElementById('bannerPrev').hidden = false;
+      document.getElementById('bannerNext').hidden = false;
+      showBannerSlide(0);
+      if (bannerTimer) clearInterval(bannerTimer);
+      bannerTimer = setInterval(() => showBannerSlide((bannerIndex + 1) % bannerItems.length), 4500);
+    }
+
+    function showBannerSlide(index) {
+      if (!bannerItems.length) return;
+      bannerIndex = (index + bannerItems.length) % bannerItems.length;
+      document.querySelectorAll('#bannerSlides .banner-slide').forEach((el, i) => el.classList.toggle('is-active', i === bannerIndex));
+      document.querySelectorAll('#bannerDots button').forEach((el, i) => el.classList.toggle('active', i === bannerIndex));
+      document.getElementById('bannerTitle').textContent = bannerItems[bannerIndex].title;
+      document.getElementById('bannerDescription').textContent = bannerItems[bannerIndex].description;
+    }
+
+    document.getElementById('bannerPrev').addEventListener('click', () => showBannerSlide(bannerIndex-1));
+    document.getElementById('bannerNext').addEventListener('click', () => showBannerSlide(bannerIndex+1));
+    document.getElementById('bannerDots').addEventListener('click', event => {
+      const dot = event.target.closest('[data-banner-index]');
+      if (dot) showBannerSlide(Number(dot.dataset.bannerIndex));
+    });
 
     function saveCart() { localStorage.setItem('ummuGhazzalCart', JSON.stringify(cart)); }
     function categoryName(product) { return product.categories?.name || 'Tanpa kategori'; }
@@ -466,6 +487,7 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
         return;
       }
       products = productResult.data || [];
+      renderProductBanner();
       if (!categoryResult.error) {
         const categories = categoryResult.data || [];
         document.getElementById('categoryFilters').innerHTML = [
@@ -493,16 +515,16 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
       if (sort === 'featured') visible.sort((a,b) => Number(b.is_featured)-Number(a.is_featured));
       document.getElementById('productResultCount').textContent = `${visible.length} produk ditemukan`;
       document.getElementById('productGrid').innerHTML = visible.length ? visible.map(p => `
-        <article class="market-card overflow-hidden rounded-lg border border-slate-100 bg-white shadow-sm">
-          <div class="relative aspect-square overflow-hidden bg-emerald-50">
+        <article class="market-card overflow-hidden rounded-xl border shadow-sm">
+          <div class="relative aspect-square overflow-hidden">
             <img src="${escapeHtml(p.image_url || 'https://placehold.co/600x600/ecfdf5/104b32?text=UMMU+GHAZZAL')}" alt="${escapeHtml(p.name)}" loading="lazy" class="h-full w-full object-cover"/>
-            <span class="absolute left-2 top-2 rounded bg-brand-500 px-2 py-1 text-[10px] font-extrabold text-white">${escapeHtml(categoryName(p))}</span>
+            <span class="absolute left-2 top-2 rounded-md bg-[#f47755] px-2 py-1 text-[10px] font-extrabold text-white">${escapeHtml(categoryName(p))}</span>
             ${p.is_featured ? '<span class="absolute right-2 top-2 rounded bg-amber-400 px-2 py-1 text-[10px] font-extrabold text-amber-950">Unggulan</span>' : ''}
           </div>
           <div class="p-2.5 sm:p-3">
             <h3 class="line-clamp-2 min-h-9 text-[11px] font-bold leading-4 text-slate-800 sm:text-xs">${escapeHtml(p.name)}</h3>
             <p class="mt-1.5 text-sm font-extrabold text-brand-600 sm:text-base">${rupiah(p.price)}</p>
-            <p class="mt-0.5 text-[11px] font-semibold text-slate-500">Harga satuan · ${escapeHtml(p.unit || 'pcs')}</p>
+            <p class="mt-0.5 text-[10px] font-semibold text-slate-400">Harga satuan · ${escapeHtml(p.unit || 'pcs')}</p>
             ${p.reseller_price !== null && p.reseller_price !== undefined ? `<p class="mt-1 text-xs font-bold text-emerald-700">Harga reseller: ${rupiah(p.reseller_price)}</p>` : ''}
             <p class="line-clamp-2 mt-1.5 min-h-8 text-[10px] leading-4 text-slate-500 sm:text-[11px]">${escapeHtml(p.description || '')}</p>
             <div class="mt-2 flex items-center justify-between gap-1.5 border-t border-slate-100 pt-2">
@@ -629,6 +651,10 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
       submitBtn.disabled = true;
       submitBtn.textContent = 'Menyimpan pesanan...';
 
+      // Siapkan tab WhatsApp sebelum proses async agar tidak diblokir browser.
+      // Tab hanya diarahkan ke WhatsApp setelah pesanan berhasil disimpan.
+      const whatsappTab = window.open('about:blank', '_blank');
+
       const orderItemsPayload = items.map(p => ({
         product_id: p.id,
         name: p.name,
@@ -642,13 +668,23 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
         .insert([{
           user_id: session.user.id,
           nama_penerima: name,
+          customer_name: name,
           no_whatsapp: phone,
+          customer_phone: phone,
           alamat_pengiriman: address,
+          delivery_address: address,
           catatan: note || null,
+          customer_note: note || null,
+          notes: note || null,
           kurir: courier.value,
+          courier: courier.value,
           items: orderItemsPayload,
-          total_harga: subtotal,
-          status: 'Menunggu Konfirmasi'
+          subtotal: subtotal,
+          shipping_cost: 0,
+          total: subtotal,
+          total_amount: subtotal,
+          total_harga: subtotal
+          // status sengaja tidak dikirim agar memakai default database: 'baru'
         }])
         .select('id')
         .single();
@@ -657,6 +693,7 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
       submitBtn.textContent = 'Simpan Pesanan & Konfirmasi WhatsApp ↗';
 
       if (error) {
+        if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
         alert('Gagal menyimpan pesanan ke sistem: ' + error.message);
         return;
       }
@@ -684,7 +721,19 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
       saveCart();
       updateCartDisplay();
       closeCheckout();
-      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+
+      // Buka WhatsApp hanya setelah insert Supabase sukses.
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      if (whatsappTab && !whatsappTab.closed) {
+        whatsappTab.location.replace(whatsappUrl);
+      } else {
+        // Fallback jika browser menutup atau memblokir tab sementara.
+        const fallbackLink = document.createElement('a');
+        fallbackLink.href = whatsappUrl;
+        fallbackLink.target = '_blank';
+        fallbackLink.rel = 'noopener noreferrer';
+        fallbackLink.click();
+      }
     });
 
     (async () => {
