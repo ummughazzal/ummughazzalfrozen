@@ -6,18 +6,11 @@
   <meta name="theme-color" content="#16834a" />
   <link rel="manifest" href="/manifest.webmanifest">
 
-<link rel="icon" type="image/png"
-href="/images/icon-192.png">
-
-<link rel="apple-touch-icon"
-href="/images/icon-192.png">
-
-<meta name="mobile-web-app-capable" content="yes">
-
-<meta name="apple-mobile-web-app-capable" content="yes">
-
-<meta name="apple-mobile-web-app-title"
-content="UMMU GHAZZAL">
+  <link rel="icon" type="image/png" href="/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/images/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="UMMU GHAZZAL">
   <meta name="description" content="UMMU GHAZZAL FROZENFOOD — Solusi Praktis Dapur Bunda. Frozen food pilihan untuk keluarga di Makassar." />
   <title>UMMU GHAZZAL FROZENFOOD | Solusi Praktis Dapur Bunda</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -27,317 +20,472 @@ content="UMMU GHAZZAL">
       theme: {
         extend: {
           colors: {
-            brand: { 50:'#ecfdf5', 100:'#d1fae5', 200:'#a7f3d0', 300:'#6ee7b7', 400:'#34d399', 500:'#16834a', 600:'#137342', 700:'#11613a', 800:'#104b32', 900:'#083b28' },
-            burgundy: { 50:'#ecfdf5', 100:'#d1fae5', 200:'#a7f3d0', 300:'#6ee7b7', 400:'#34d399', 500:'#16834a', 600:'#137342', 700:'#11613a', 800:'#104b32', 900:'#083b28' },
-            mint: { 50:'#f0fdf4', 100:'#dcfce7', 200:'#bbf7d0', 300:'#86efac', 400:'#4ade80', 500:'#22c55e', 600:'#16a34a', 700:'#15803d', 800:'#166534', 900:'#14532d' },
-            ink: '#253044'
+            brand: { 50:'#ecfdf5', 100:'#d1fae5', 200:'#a7f3d0', 300:'#6ee7b7', 400:'#34d399', 500:'#16834a', 600:'#137342', 700:'#11613a', 800:'#104b32', 900:'#083b28' }
           },
-          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
-          boxShadow: { soft: '0 18px 50px rgba(37,48,68,.09)' }
+          fontFamily: { sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui'] }
         }
       }
     };
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; }
-    .nav-link { transition: color .2s ease; }
-    .nav-link:hover { color: #137342; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .market-topbar { background:#0b5133; color:#d9f5e7; border-bottom:1px solid rgba(134,217,179,.45); }
-    .market-search { box-shadow:0 2px 8px rgba(0,0,0,.08); }
-    @media (max-width:640px) {
-      .market-search-wrap { order:3; width:100%; }
-      #navMenu { padding-bottom:12px; }
-    }
-    .market-search button, header.sticky .market-search button {
-      background:#16834a !important; color:#ffffff !important; border-color:#16834a !important;
-    }
-    .market-search button:hover, header.sticky .market-search button:hover {
-      background:#126b3e !important; color:#ffffff !important;
-    }
-    #accountNavLink, header.sticky #accountNavLink {
-      color: #126b3e !important;
-    }
-    #cartButton, header.sticky #cartButton {
-      background:#ffffff !important; color:#126b3e !important; border:1px solid #86d9b3 !important;
-      box-shadow:0 2px 8px rgba(0,0,0,.10);
-    }
-    #cartButton:hover, header.sticky #cartButton:hover { background:#effbf4 !important; color:#145c3b !important; }
-    #cartButton #cartCount, header.sticky #cartButton #cartCount { background:#126b3e !important; color:#e4f8ee !important; }
-    header.sticky { background:#ffffff !important; border-color:#d1fae5 !important; }
-    header.sticky nav a, header.sticky nav a span { color:#104b32 !important; }
-    header.sticky nav > a:first-child span:first-of-type { color:#104b32 !important; }
-    header.sticky nav > a:first-child span span { color:#16834a !important; }
-    header.sticky .nav-link:hover { color:#16834a !important; background:#ecfdf5 !important; }
-    header.sticky #navMenu { background:#ffffff; border-color:#d1fae5; }
-    header.sticky #menuBtn { color:#104b32; border-color:#a7f3d0; }
-    @media (max-width:640px) { header.sticky #navMenu { background:#ffffff; } }
+:root{
+  --frost:#EEF5F0; --paper:#FFFFFF; --pandan:#0C3826; --leaf:#16834A; --leaf-deep:#0F6A3A;
+  --mint:#DCEFE3; --gold:#F5B73B; --gold-deep:#E7A21F; --ink:#16251D; --muted:#566A5E; --line:#D7E4DB; --chili:#C93F26;
+  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:20px;padding-right:20px}
+
+/* ---------- Topbar & header ---------- */
+.topbar{background:var(--pandan);color:#BFE3CF;font-size:12px}
+.topbar .in{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.brand{order:1;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.brand img{width:40px;height:40px;border-radius:12px;object-fit:contain}
+.brand b{display:block;font-family:var(--display);font-weight:800;font-size:16px;line-height:1.05;letter-spacing:-.01em}
+.brand small{display:block;margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--leaf)}
+.hdr-actions{order:2;margin-left:auto;display:flex;align-items:center;gap:8px}
+.menu-btn{order:3;display:grid;place-items:center;width:42px;height:42px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--pandan);cursor:pointer}
+.hdr-in > .search{order:4;flex:1 1 100%}
+.hdr-in > .nav{order:5;flex:1 1 100%;gap:2px;padding-top:4px}
+
+.search{display:flex;align-items:center;background:var(--frost);border:1.5px solid transparent;border-radius:999px;padding:4px 4px 4px 16px;transition:background .2s,border-color .2s,box-shadow .2s}
+.search:focus-within{background:#fff;border-color:var(--leaf);box-shadow:0 0 0 4px rgba(22,131,74,.12)}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:9px 10px;font:inherit;font-size:14px;color:var(--ink)}
+.search input:focus,.search input:focus-visible{outline:0}
+.search input::placeholder{color:#7C8E84}
+.search button{border:0;background:var(--leaf);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 20px;border-radius:999px;cursor:pointer;transition:background .2s}
+.search button:hover{background:var(--leaf-deep)}
+
+.nav a{display:block;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.nav a:hover,.nav a[aria-current="page"]{background:var(--mint);color:var(--pandan)}
+.nav .nav-acct{display:block}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1.5px solid transparent;font:inherit;font-weight:700;font-size:14px;line-height:1.2;padding:13px 24px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.btn-sm{padding:10px 16px;font-size:13px}
+.btn.acct{display:none}
+.btn-primary{background:var(--leaf);color:#fff}.btn-primary:hover{background:var(--leaf-deep)}
+.btn-ghost{background:#fff;color:var(--pandan);border-color:var(--line)}.btn-ghost:hover{border-color:var(--leaf);background:var(--mint)}
+.btn-gold{background:var(--gold);color:#2B1E00}.btn-gold:hover{background:var(--gold-deep)}
+
+.cart{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--pandan);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 10px 9px 14px;cursor:pointer;transition:background .2s}
+.cart:hover{background:#0A2E1F}
+.cart .count{display:grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--gold);color:#2B1E00;font-size:12px;font-weight:800}
+.cart .lbl{display:none}
+.cart.bump{animation:bump .45s ease}
+@keyframes bump{40%{transform:scale(1.08)}}
+
+@media(min-width:640px){.btn.acct{display:inline-flex}.hdr-in .nav .nav-acct{display:none}}
+@media(min-width:1024px){
+  .menu-btn{display:none}
+  .hdr-in > .search{order:2;flex:1 1 0;min-width:180px}
+  .hdr-in > .nav{display:flex!important;align-items:center;order:3;flex:0 0 auto;padding-top:0}
+  .nav a{padding:8px 12px}
+  .hdr-actions{order:4;margin-left:0}
+}
+@media(min-width:1280px){.cart .lbl{display:inline}}
+
+/* ---------- Chips, headings ---------- */
+.chip{display:inline-flex;align-items:center;white-space:nowrap;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--pandan);font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--leaf);background:var(--mint)}
+.chip.active{background:var(--pandan);border-color:var(--pandan);color:#fff}
+.sec{padding:64px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.sec-head h2,.h2{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.025em;color:var(--pandan);text-wrap:balance}
+.sec-head p{margin-top:8px;max-width:34rem;color:var(--muted);line-height:1.65}
+
+/* ---------- Product card & grid ---------- */
+.grid-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.grid-p{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(min-width:1024px){.grid-p{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grid-p.dense{}
+@media(min-width:1280px){.grid-p.dense{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.pcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.pcard:hover{border-color:#9FCDB1;box-shadow:0 16px 32px -20px rgba(12,56,38,.4)}
+.pcard .ph{position:relative;display:block;aspect-ratio:1/1;background:var(--mint);overflow:hidden}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pcard:hover .ph img{transform:scale(1.04)}
+.tag-gold{position:absolute;left:10px;top:10px;background:var(--gold);color:#2B1E00;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+.tag-cat{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--pandan);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pbody{display:flex;flex-direction:column;flex:1;padding:14px 14px 14px}
+.pname{margin:0;font-weight:700;font-size:14px;line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.pdesc{margin:6px 0 0;font-size:12px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pprice{margin-top:10px;font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,4.4vw,1.3rem);letter-spacing:-.01em;color:var(--leaf-deep)}
+.pprice small{display:inline-block;font-family:var(--body);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.preseller{align-self:flex-start;display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--pandan);font-size:11px;font-weight:700}
+.pfoot{margin-top:auto;padding-top:14px}
+.stock{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:12px;color:var(--muted)}
+.stock i{width:7px;height:7px;border-radius:50%;background:var(--leaf);flex:none}
+.stock.low{color:var(--chili);font-weight:600}.stock.low i{background:var(--chili)}
+.stock.out i{background:#9AA79F}
+.padd{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:12px;background:var(--pandan);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:11px 12px;cursor:pointer;transition:background .2s}
+.padd:hover{background:var(--leaf)}
+.padd:disabled{background:#E3EAE5;color:#7C8E84;cursor:not-allowed}
+.empty{grid-column:1/-1;padding:40px 20px;border:1.5px dashed var(--line);border-radius:20px;background:#fff;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.empty b{display:block;color:var(--pandan);font-size:16px;margin-bottom:4px}
+.empty .btn{margin-top:16px}
+
+/* ---------- Modal ---------- */
+#checkoutModal{position:fixed;inset:0;z-index:60;overflow-y:auto}
+.sheet{max-width:640px;margin:16px auto;background:#fff;border-radius:28px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+@media(min-width:640px){.sheet{margin:40px auto;padding:32px}}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.sheet h2{margin:0;font-family:var(--display);font-weight:800;font-size:1.65rem;letter-spacing:-.02em;color:var(--pandan)}
+.sheet-sub{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.x-btn{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.x-btn:hover{border-color:var(--leaf);color:var(--pandan)}
+.sheet h3{margin:0;font-weight:800;font-size:15px;color:var(--pandan)}
+.stack{display:grid;gap:16px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:var(--frost)}
+.crow p{margin:0}
+.crow .nm{font-weight:700;font-size:14px;color:var(--ink)}
+.crow .sb{margin-top:2px;font-size:12px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;flex:none}
+.qty b{min-width:20px;text-align:center}
+.qbtn{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--pandan);font-weight:800;font-size:16px;cursor:pointer}
+.qbtn:hover{border-color:var(--leaf);background:var(--mint)}
+.cart-empty{margin:0;padding:18px;border-radius:16px;background:var(--frost);font-size:14px;color:var(--muted)}
+.subtotal{display:flex;justify-content:space-between;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--pandan)}
+.note{border-radius:18px;background:var(--mint);padding:16px;color:var(--pandan);font-size:14px;line-height:1.6}
+.note p{margin:0}
+.note .t{font-weight:800}
+.note .s{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.note .btn{margin-top:12px}
+.note a:not(.btn){color:var(--leaf-deep)}
+.field{display:block;font-size:13px;font-weight:700;color:var(--ink)}
+.field input,.field textarea{display:block;width:100%;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;font:inherit;font-weight:500;font-size:14px;color:var(--ink);resize:vertical}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--leaf);box-shadow:0 0 0 4px rgba(22,131,74,.12)}
+.two{display:grid;gap:16px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.couriers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.courier{display:flex;align-items:center;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s}
+.courier:hover{border-color:var(--leaf)}
+.courier:has(input:checked){border-color:var(--leaf);background:var(--mint)}
+.courier input{accent-color:var(--leaf)}
+legend{padding:0}
+.sheet-actions{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+@media(min-width:640px){.sheet-actions{flex-direction:row}.sheet-actions .grow{flex:1}}
+.sheet-foot{margin:16px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* ---------- Footer ---------- */
+.foot{background:#fff;border-top:1px solid var(--line)}
+.foot-in{max-width:1200px;margin:0 auto;display:grid;gap:28px;padding:44px 20px 32px}
+@media(min-width:768px){.foot-in{grid-template-columns:1.3fr 1fr 1fr;gap:48px}}
+.foot h3{margin:0;font-weight:800;font-size:14px;color:var(--pandan)}
+.foot .tagline{margin:10px 0 0;max-width:22rem;font-size:14px;line-height:1.7;color:var(--muted)}
+.foot ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;font-size:14px;color:var(--muted)}
+.foot li{display:flex;gap:10px;align-items:flex-start}
+.foot li svg{flex:none;margin-top:2px;color:var(--leaf)}
+.foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--leaf)}
+.foot .wa{display:inline-flex;margin-top:14px;font-weight:700;color:var(--leaf)}
+.foot .copy{border-top:1px solid var(--line);padding:18px 20px;text-align:center;font-size:12px;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+
+    /* ---------- Beranda ---------- */
+    .hero{position:relative;overflow:hidden;background:var(--frost)}
+    .hero-in{max-width:1200px;margin:0 auto;padding:36px 20px 56px;display:grid;gap:40px;align-items:center}
+    @media(min-width:900px){.hero-in{grid-template-columns:1.05fr .95fr;gap:64px;padding:72px 20px 88px}}
+    .hero h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6.4vw,4.4rem);line-height:1.02;letter-spacing:-.035em;color:var(--pandan);text-wrap:balance}
+    .hero .lead{max-width:31rem;margin:22px 0 0;font-size:1.0625rem;line-height:1.7;color:var(--muted)}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .hero-checks{display:flex;flex-wrap:wrap;gap:10px 24px;margin:34px 0 0;padding:0;list-style:none;font-size:13px;font-weight:600;color:var(--pandan)}
+    .hero-checks li{display:flex;align-items:center;gap:8px}
+    .hero-checks svg{flex:none;color:var(--leaf)}
+    .hero-visual{position:relative}
+    .hero-visual::before{content:"";position:absolute;left:-14px;bottom:-14px;width:64%;height:64%;border-radius:32px;background:var(--gold)}
+    .hero-frame{position:relative;z-index:1;aspect-ratio:5/4;overflow:hidden;border-radius:32px 32px 120px 32px;background:var(--mint);box-shadow:0 36px 60px -36px rgba(12,56,38,.55)}
+    @media(min-width:900px){.hero-frame{aspect-ratio:1/1;border-bottom-right-radius:160px}}
+    .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+    .hero-slide.is-active{opacity:1}
+    .hero-ctrl{position:absolute;top:16px;right:16px;z-index:2;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.93)}
+    .hero-ctrl .arrow{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--pandan);font-size:20px;line-height:1;cursor:pointer}
+    .hero-ctrl .arrow:hover{background:var(--mint)}
+    .hero-ctrl .dots{display:flex;align-items:center;gap:6px;padding:0 4px}
+    .hero-ctrl .dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#B9CDC0;cursor:pointer;transition:width .25s,background .25s}
+    .hero-ctrl .dot.active{width:22px;background:var(--leaf)}
+
+    .promo{max-width:1200px;margin:0 auto;padding:40px 20px 0}
+    .promo a{display:block;overflow:hidden;border-radius:24px;border:1px solid var(--line)}
+    .promo img{display:block;width:100%;height:auto}
+
+    .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+
+    .band{background:var(--frost)}
+    .split{display:grid;gap:32px}
+    @media(min-width:900px){.split{grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}}
+    .split .h2{margin:0}
+    .split .intro{margin:16px 0 0;max-width:28rem;line-height:1.7;color:var(--muted)}
+    .feat{list-style:none;margin:0;padding:0}
+    .feat li{display:flex;gap:18px;padding:26px 0;border-top:1px solid #C9DACF}
+    .feat li:first-child{padding-top:0;border-top:0}
+    .feat li:last-child{padding-bottom:0}
+    .feat .ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--pandan);color:var(--gold)}
+    .feat h3{margin:0;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.01em;color:var(--pandan)}
+    .feat p{margin:6px 0 0;max-width:30rem;font-size:14.5px;line-height:1.7;color:var(--muted)}
+
+    .steps{display:grid;gap:36px;margin:20px 0 0;padding:0;list-style:none}
+    @media(min-width:768px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+    .steps li{position:relative;padding-top:26px;border-top:2px solid var(--line)}
+    .steps .n{position:absolute;left:0;top:-17px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:800;font-size:14px}
+    .steps h3{margin:0;font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;color:var(--pandan)}
+    .steps p{margin:8px 0 0;max-width:22rem;font-size:14.5px;line-height:1.7;color:var(--muted)}
+
+    .cta-wrap{padding-bottom:80px}
+    .cta{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;padding:40px 28px;border-radius:32px;background:var(--pandan);color:#fff}
+    @media(min-width:900px){.cta{padding:56px}}
+    .cta::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(245,183,59,.16)}
+    .cta > *{position:relative;z-index:1}
+    .cta h2{margin:0;max-width:34rem;font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+    .cta p{margin:14px 0 0;max-width:30rem;line-height:1.7;color:#BFE3CF}
   </style>
 </head>
-<body class="bg-white text-ink antialiased">
-  <div class="market-topbar">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-[11px] sm:px-6 lg:px-8">
+<body>
+  <div class="topbar">
+    <div class="in">
       <span>Solusi Praktis Dapur Bunda · Makassar dan sekitarnya</span>
       <span class="hidden sm:inline">Buka setiap hari · 07.00–21.00 WITA</span>
     </div>
   </div>
 
-  <header class="sticky top-0 z-50 border-b border-emerald-100 bg-white shadow-sm">
-    <nav class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8" aria-label="Navigasi utama">
-      <a href="#beranda" class="flex shrink-0 items-center gap-2">
-        <img src="logo-ummu-ghazzal.webp" alt="Logo UMMU GHAZZAL" class="h-10 w-10 rounded-xl object-contain"/>
-        <span class="leading-tight">
-          <span class="block text-sm font-extrabold tracking-wide text-slate-900">UMMU GHAZZAL</span>
-          <span class="block text-[10px] font-bold tracking-[.22em] text-brand-600">FROZENFOOD</span>
-        </span>
+  <header class="hdr">
+    <nav class="hdr-in" aria-label="Navigasi utama">
+      <a href="#beranda" class="brand">
+        <img src="logo-ummu-ghazzal.webp" alt="Logo UMMU GHAZZAL"/>
+        <span><b>UMMU GHAZZAL</b><small>FROZENFOOD</small></span>
       </a>
-      <div class="market-search-wrap order-last w-full flex-1 md:order-none md:mx-5 md:min-w-[220px]">
-        <form id="homeSearchForm" class="market-search flex overflow-hidden rounded-lg border-2 border-brand-500 bg-white">
-          <input id="homeSearchInput" type="search" placeholder="Cari nugget, dimsum, sosis, dan lainnya..." class="min-w-0 flex-1 px-3 py-2 text-sm outline-none" aria-label="Cari produk"/>
-          <button class="bg-brand-500 px-5 text-sm font-bold text-white hover:bg-brand-600" type="submit">Cari</button>
-        </form>
+      <form id="homeSearchForm" class="search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="homeSearchInput" type="search" placeholder="Cari nugget, dimsum, sosis, dan lainnya..." aria-label="Cari produk"/>
+        <button type="submit">Cari</button>
+      </form>
+      <div id="navMenu" class="nav hidden">
+        <a href="#beranda">Beranda</a>
+        <a href="produk.html">Produk</a>
+        <a href="#cara-pesan">Cara Pesan</a>
+        <a href="#kontak">Kontak</a>
+        <a class="nav-acct" data-account-link href="akun.html">Daftar / Login</a>
       </div>
-      <button id="menuBtn" class="ml-auto rounded-lg border border-emerald-200 p-2 text-slate-700 md:hidden" aria-label="Buka menu" aria-expanded="false">
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <div class="hdr-actions">
+        <a id="accountNavLink" data-account-link href="akun.html" class="btn btn-ghost btn-sm acct">Daftar / Login</a>
+        <button id="cartButton" type="button" onclick="openCheckout()" class="cart" aria-label="Buka keranjang">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="lbl">Keranjang</span>
+          <span id="cartCount" class="count">0</span>
+        </button>
+      </div>
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-     <div id="navMenu" class="order-last hidden w-full flex-col gap-1 border-t border-emerald-100 bg-white pt-2 md:order-none md:flex md:w-auto md:flex-row md:items-center md:gap-4 md:border-0 md:bg-transparent md:p-0">
-  <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#beranda">Beranda</a>
-  <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="produk.html">Produk</a>
-  <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#cara-pesan">Cara Pesan</a>
-  <a class="nav-link rounded-lg px-2 py-2 text-sm font-semibold" href="#kontak">Kontak</a>
-</div>
-<div class="flex shrink-0 items-center gap-2">
-  <a id="accountNavLink"
-     href="akun.html"
-     class="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-lg border border-[#86d9b3] bg-white px-3 text-sm font-extrabold text-[#126b3e] shadow-sm transition hover:bg-emerald-50">
-    Daftar / Login
-  </a>
-  <button id="cartButton"
-     type="button"
-     onclick="openCheckout()"
-     class="flex h-11 shrink-0 items-center gap-2 rounded-lg border border-[#86d9b3] bg-white px-3 text-sm font-extrabold text-[#126b3e] shadow-sm transition hover:bg-emerald-50">
-    <span>
-      <svg xmlns="http://www.w3.org/2000/svg"
-     width="24" height="24"
-     viewBox="0 0 24 24"
-     fill="none"
-     stroke="currentColor"
-     stroke-width="2"
-     stroke-linecap="round"
-     stroke-linejoin="round">
-  <circle cx="9" cy="21" r="1"/>
-  <circle cx="20" cy="21" r="1"/>
-  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-  </svg>
-  </span>
-    <span id="cartCount" class="grid h-6 min-w-6 place-items-center rounded-full bg-[#126b3e] px-1.5 text-xs font-extrabold text-white">0</span>
-  </button>
-</div>
-</nav>
+    </nav>
   </header>
-<main>
-    <!-- Banner promosi produk UMMU GHAZZAL -->
-    <section id="banner-promosi" class="bg-white px-4 pt-2 pb-2 sm:px-6 sm:pt-3 sm:pb-3 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <a href="produk.html" class="group block overflow-hidden rounded-2xl shadow-soft ring-1 ring-emerald-100 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-emerald-200" aria-label="Belanja produk UMMU GHAZZAL FROZENFOOD sekarang">
-          <img
-            src="images/banner-ummu-ghazzal.png"
-            alt="UMMU GHAZZAL FROZENFOOD — Solusi Praktis Dapur Bunda. Aneka nugget, sosis, dimsum, dan frozen food. Belanja sekarang."
-            class="h-auto w-full"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-      </div>
-    </section>
-     <section id="beranda" class="bg-gradient-to-r from-emerald-50 via-white to-amber-50">
-      <div class="mx-auto grid max-w-7xl items-center gap-6 px-4 pt-2 pb-8 sm:px-6 md:grid-cols-[1.15fr_.85fr] md:pt-3 md:pb-12 lg:px-8">
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="hero-in">
         <div>
-          <span class="inline-flex rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-700">Belanja Frozen Food Lebih Mudah</span>
-          <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Semua Favorit Keluarga,<br><span class="text-brand-600">Praktis dari Rumah!</span>
-          </h1>
-          <p class="mt-4 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">Temukan aneka frozen food pilihan untuk stok freezer keluarga. Isi keranjang kapan saja, lalu login saat checkout agar pesanan tersimpan rapi di akun Anda.</p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a href="produk.html" class="rounded-lg bg-brand-500 px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-brand-600">Belanja Sekarang</a>
-            <a href="https://wa.me/6285161615329?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20produk" target="_blank" rel="noopener" class="rounded-lg border border-emerald-200 bg-white px-6 py-3 text-sm font-bold text-brand-700 hover:bg-emerald-50">Chat Penjual</a>
+          <h1>Semua favorit keluarga, praktis dari rumah.</h1>
+          <p class="lead">Temukan aneka frozen food pilihan untuk stok freezer keluarga. Isi keranjang kapan saja, lalu login saat checkout agar pesanan tersimpan rapi di akun Anda.</p>
+          <div class="hero-cta">
+            <a href="produk.html" class="btn btn-primary">Belanja sekarang</a>
+            <a href="https://wa.me/6285161615329?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20produk" target="_blank" rel="noopener" class="btn btn-ghost">Chat penjual</a>
           </div>
-          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-500">
-            <span>✓ Keranjang bisa diisi sebelum login</span><span>✓ Checkout terikat akun</span><span>✓ Pengiriman setiap hari</span>
-          </div>
+          <ul class="hero-checks">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Keranjang bisa diisi sebelum login</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Checkout terikat akun</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pengiriman setiap hari</li>
+          </ul>
         </div>
-        <div class="relative" aria-label="Foto pilihan UMMU GHAZZAL">
-          <div id="homeHeroSlides" class="relative aspect-[3/2] w-full overflow-hidden rounded-2xl bg-emerald-50 shadow-lg">
-            <img data-hero-slide="0" class="hero-slide absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-700" src="images/bakso.jpg" alt="Bakso" fetchpriority="high"/>
-            <img data-hero-slide="1" class="hero-slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700" src="images/beef.jpg" alt="beef" loading="lazy"/>
-            <img data-hero-slide="2" class="hero-slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700" src="images/nugget.jpg" alt="nugget" loading="lazy"/>
-            <img data-hero-slide="3" class="hero-slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700" src="images/kentang.jpg" alt="kentang" loading="lazy"/>
-            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 to-transparent pointer-events-none"></div>
-            </div>
-            <div class="absolute bottom-4 right-3 flex items-center gap-1.5" role="group" aria-label="Pilih foto">
-              <button type="button" id="heroPrev" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow hover:bg-white" aria-label="Foto sebelumnya">‹</button>
-              <div id="heroDots" class="flex items-center gap-1.5">
-                <button type="button" class="hero-dot h-2.5 w-2.5 rounded-full bg-white ring-2 ring-white/70" data-hero-go="0" aria-label="Tampilkan foto 1"></button>
-                <button type="button" class="hero-dot h-2.5 w-2.5 rounded-full bg-white/50" data-hero-go="1" aria-label="Tampilkan foto 2"></button>
-                <button type="button" class="hero-dot h-2.5 w-2.5 rounded-full bg-white/50" data-hero-go="2" aria-label="Tampilkan foto 3"></button>
-                <button type="button" class="hero-dot h-2.5 w-2.5 rounded-full bg-white/50" data-hero-go="3" aria-label="Tampilkan foto 4"></button>
+        <div class="hero-visual" aria-label="Foto pilihan UMMU GHAZZAL">
+          <div id="homeHeroSlides" class="hero-frame">
+            <img data-hero-slide="0" class="hero-slide is-active" src="images/bakso.jpg" alt="Bakso" fetchpriority="high"/>
+            <img data-hero-slide="1" class="hero-slide" src="images/beef.jpg" alt="Daging sapi" loading="lazy"/>
+            <img data-hero-slide="2" class="hero-slide" src="images/nugget.jpg" alt="Nugget" loading="lazy"/>
+            <img data-hero-slide="3" class="hero-slide" src="images/kentang.jpg" alt="Kentang" loading="lazy"/>
+            <div class="hero-ctrl" role="group" aria-label="Pilih foto">
+              <button type="button" id="heroPrev" class="arrow" aria-label="Foto sebelumnya">‹</button>
+              <div id="heroDots" class="dots">
+                <button type="button" class="dot active" data-hero-go="0" aria-label="Tampilkan foto 1"></button>
+                <button type="button" class="dot" data-hero-go="1" aria-label="Tampilkan foto 2"></button>
+                <button type="button" class="dot" data-hero-go="2" aria-label="Tampilkan foto 3"></button>
+                <button type="button" class="dot" data-hero-go="3" aria-label="Tampilkan foto 4"></button>
               </div>
-              <button type="button" id="heroNext" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow hover:bg-white" aria-label="Foto berikutnya">›</button>
+              <button type="button" id="heroNext" class="arrow" aria-label="Foto berikutnya">›</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Banner promosi produk UMMU GHAZZAL -->
+    <section id="banner-promosi" class="promo">
+      <a href="produk.html" aria-label="Belanja produk UMMU GHAZZAL FROZENFOOD sekarang">
+        <img
+          src="images/banner-ummu-ghazzal.png"
+          alt="UMMU GHAZZAL FROZENFOOD — Solusi Praktis Dapur Bunda. Aneka nugget, sosis, dimsum, dan frozen food. Belanja sekarang."
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    </section>
 
-    <section id="produk" class="bg-slate-50 py-14 sm:py-16">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <section id="produk" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-[.22em] text-brand-600">Etalase toko</span>
-            <h2 class="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">Produk Unggulan Kami</h2>
-            <p class="mt-2 max-w-xl text-sm leading-6 text-slate-500">Pilihan frozen food favorit yang tersedia di UMMU GHAZZAL FROZENFOOD.</p>
+            <h2>Produk unggulan kami</h2>
+            <p>Pilihan frozen food favorit yang tersedia di UMMU GHAZZAL FROZENFOOD.</p>
           </div>
-          <a href="produk.html" class="inline-flex w-fit items-center justify-center rounded-lg border border-emerald-200 bg-white px-5 py-3 text-sm font-extrabold text-brand-700 hover:bg-emerald-50">Lihat Semua Produk →</a>
+          <a href="produk.html" class="btn btn-ghost btn-sm">Lihat semua produk</a>
         </div>
-        <div id="homeFeaturedGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-          <div class="col-span-full rounded-xl border border-emerald-100 bg-white p-8 text-center text-sm text-slate-500">Memuat produk unggulan...</div>
+        <div class="cats" aria-label="Belanja per kategori">
+          <a class="chip" href="produk.html?kategori=Nugget">Nugget</a>
+          <a class="chip" href="produk.html?kategori=Dimsum">Dimsum</a>
+          <a class="chip" href="produk.html?kategori=Sosis">Sosis</a>
+          <a class="chip" href="produk.html?kategori=Bakso">Bakso</a>
+          <a class="chip" href="produk.html?kategori=Camilan">Camilan</a>
+        </div>
+        <div id="homeFeaturedGrid" class="grid-p">
+          <div class="empty">Memuat produk unggulan...</div>
         </div>
       </div>
     </section>
 
-    <section id="keunggulan" class="py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto mb-12 max-w-2xl text-center">
-          <span class="text-xs font-extrabold uppercase tracking-[.22em] text-brand-600">Kenapa memilih kami?</span>
-          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">Praktis untuk Bunda, Nikmat untuk Semua.</h2>
-          <p class="mt-4 leading-7 text-slate-500">Kami ingin membantu waktu di dapur terasa lebih mudah tanpa mengurangi momen makan bersama keluarga.</p>
+    <section id="keunggulan" class="sec band">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2">Praktis untuk Bunda, nikmat untuk semua.</h2>
+          <p class="intro">Kami ingin membantu waktu di dapur terasa lebih mudah tanpa mengurangi momen makan bersama keluarga.</p>
         </div>
-        <div class="grid gap-6 md:grid-cols-3">
-          <article class="reveal rounded-3xl border border-emerald-100 bg-emerald-50/60 p-8 text-center">
-            <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-white text-3xl shadow-sm">☪️</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-900">100% Halal & Higienis</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-600">Produk dipilih dengan memperhatikan kehalalan dan kebersihan. Silakan cek informasi/label produk saat membeli.</p>
-          </article>
-          <article class="reveal rounded-3xl border border-emerald-100 bg-emerald-50/60 p-8 text-center">
-            <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-white text-3xl shadow-sm">🌿</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-900">Tanpa Bahan Pengawet</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-600">Pilih produk dengan informasi komposisi yang jelas. Detail bahan dan penyimpanan dapat ditanyakan melalui WhatsApp.</p>
-          </article>
-          <article class="reveal rounded-3xl border border-emerald-100 bg-emerald-50/60 p-8 text-center">
-            <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-white text-3xl shadow-sm">🛵</div>
-            <h3 class="mt-5 text-lg font-extrabold text-slate-900">Pengiriman Cepat</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-600">Layanan pengantaran same day untuk area layanan tertentu, menyesuaikan ketersediaan dan konfirmasi pesanan.</p>
-          </article>
-        </div>
+        <ul class="feat">
+          <li>
+            <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div>
+              <h3>100% Halal &amp; Higienis</h3>
+              <p>Produk dipilih dengan memperhatikan kehalalan dan kebersihan. Silakan cek informasi/label produk saat membeli.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8.5 5-14 15-14 0 10-5.5 15-14 15"/><path d="M5 19c3-4.5 6-7.5 10-9.5"/></svg></span>
+            <div>
+              <h3>Tanpa Bahan Pengawet</h3>
+              <p>Pilih produk dengan informasi komposisi yang jelas. Detail bahan dan penyimpanan dapat ditanyakan melalui WhatsApp.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span>
+            <div>
+              <h3>Pengiriman Cepat</h3>
+              <p>Layanan pengantaran same day untuk area layanan tertentu, menyesuaikan ketersediaan dan konfirmasi pesanan.</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="cara-pesan" class="py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto mb-14 max-w-2xl text-center">
-          <span class="text-xs font-extrabold uppercase tracking-[.22em] text-brand-600">Mudah dan cepat</span>
-          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">Cara Pemesanan</h2>
-          <p class="mt-4 text-slate-500">Tiga langkah sederhana untuk membawa pulang produk favorit.</p>
-        </div>
-        <div class="relative grid gap-8 md:grid-cols-3">
-          <div class="reveal text-center">
-            <div class="relative mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-emerald-100 text-3xl">🛒<span class="absolute -right-2 -top-2 grid h-8 w-8 place-items-center rounded-full bg-brand-500 text-sm font-extrabold text-white">1</span></div>
-            <h3 class="mt-6 text-lg font-extrabold">Pilih Produk</h3>
-            <p class="mx-auto mt-2 max-w-xs text-sm leading-7 text-slate-500">Jelajahi katalog dan masukkan produk ke keranjang sebelum atau sesudah login.</p>
-          </div>
-          <div class="reveal text-center">
-            <div class="relative mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-emerald-100 text-3xl">🔐<span class="absolute -right-2 -top-2 grid h-8 w-8 place-items-center rounded-full bg-brand-500 text-sm font-extrabold text-white">2</span></div>
-            <h3 class="mt-6 text-lg font-extrabold">Login & Checkout</h3>
-            <p class="mx-auto mt-2 max-w-xs text-sm leading-7 text-slate-500">Masuk ke akun Anda agar data pembeli terisi otomatis dan pesanan tersimpan ke sistem.</p>
-          </div>
-          <div class="reveal text-center">
-            <div class="relative mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-emerald-100 text-3xl">🛵<span class="absolute -right-2 -top-2 grid h-8 w-8 place-items-center rounded-full bg-brand-500 text-sm font-extrabold text-white">3</span></div>
-            <h3 class="mt-6 text-lg font-extrabold">Konfirmasi & Diantar</h3>
-            <p class="mx-auto mt-2 max-w-xs text-sm leading-7 text-slate-500">Konfirmasi ongkir via WhatsApp, lalu pesanan diantar sesuai jadwal pengiriman.</p>
+    <section id="cara-pesan" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Cara pemesanan</h2>
+            <p>Tiga langkah sederhana untuk membawa pulang produk favorit.</p>
           </div>
         </div>
+        <ol class="steps">
+          <li>
+            <span class="n">1</span>
+            <h3>Pilih produk</h3>
+            <p>Jelajahi katalog dan masukkan produk ke keranjang sebelum atau sesudah login.</p>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <h3>Login &amp; checkout</h3>
+            <p>Masuk ke akun Anda agar data pembeli terisi otomatis dan pesanan tersimpan ke sistem.</p>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <h3>Konfirmasi &amp; diantar</h3>
+            <p>Konfirmasi ongkir via WhatsApp, lalu pesanan diantar sesuai jadwal pengiriman.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="kontak" class="px-4 pb-20 sm:px-6 lg:px-8">
-      <div class="reveal relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-slate-900 px-6 py-14 text-center sm:px-12">
-        <div class="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl"></div>
-        <div class="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-emerald-400/20 blur-3xl"></div>
-        <div class="relative">
-          <span class="text-3xl">🧡</span>
-          <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-extrabold text-white sm:text-4xl">Siap Menyiapkan Menu Favorit Keluarga?</h2>
-          <p class="mx-auto mt-4 max-w-xl leading-7 text-slate-300">Hubungi kami untuk cek stok, harga terbaru, dan area pengantaran.</p>
-          <a href="https://wa.me/6285161615329?text=Halo%2C%20saya%20ingin%20pesan%20produk%20UMMU%20GHAZZAL%20FROZENFOOD" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-4 font-bold text-white transition hover:bg-brand-600">Chat WhatsApp Sekarang ↗</a>
+    <section id="kontak" class="wrap cta-wrap">
+      <div class="cta">
+        <div>
+          <h2>Siap menyiapkan menu favorit keluarga?</h2>
+          <p>Hubungi kami untuk cek stok, harga terbaru, dan area pengantaran.</p>
         </div>
+        <a href="https://wa.me/6285161615329?text=Halo%2C%20saya%20ingin%20pesan%20produk%20UMMU%20GHAZZAL%20FROZENFOOD" target="_blank" rel="noopener" class="btn btn-gold">Chat WhatsApp sekarang</a>
       </div>
     </section>
   </main>
 
   <!-- Modal Keranjang & Checkout (Wajib Login) -->
-  <div id="checkoutModal" class="fixed inset-0 z-[60] hidden overflow-y-auto bg-slate-950/60 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-    <div class="mx-auto my-4 max-w-2xl rounded-3xl bg-white p-5 shadow-2xl sm:my-10 sm:p-8">
-      <div class="flex items-start justify-between gap-4">
+  <div id="checkoutModal" class="fixed inset-0 z-[60] hidden overflow-y-auto p-3 sm:p-6" style="background:rgba(10,30,21,.55)" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="sheet">
+      <div class="sheet-head">
         <div>
-          <p class="text-xs font-extrabold uppercase tracking-widest text-brand-600">Pemesanan online</p>
-          <h2 id="checkoutTitle" class="mt-1 text-2xl font-extrabold text-slate-900">Keranjang & Checkout</h2>
-          <p class="mt-2 text-sm text-slate-500">Periksa keranjang Anda. Checkout mewajibkan akun yang sudah login.</p>
+          <h2 id="checkoutTitle">Keranjang &amp; checkout</h2>
+          <p class="sheet-sub">Periksa keranjang Anda. Checkout mewajibkan akun yang sudah login.</p>
         </div>
-        <button type="button" onclick="closeCheckout()" class="rounded-xl border border-slate-200 px-3 py-2 text-xl text-slate-500" aria-label="Tutup">×</button>
+        <button type="button" onclick="closeCheckout()" class="x-btn" aria-label="Tutup">×</button>
       </div>
 
-      <div class="mt-6">
-        <h3 class="font-extrabold text-slate-900">Produk yang dipilih</h3>
-        <div id="checkoutItems" class="mt-3 space-y-3"></div>
-        <div class="mt-4 flex justify-between border-t border-slate-100 pt-4 text-lg font-extrabold">
-          <span>Subtotal produk</span><span id="checkoutSubtotal">Rp0</span>
-        </div>
+      <div style="margin-top:24px">
+        <h3>Produk yang dipilih</h3>
+        <div id="checkoutItems" class="stack" style="margin-top:12px;gap:10px"></div>
+        <div class="subtotal"><span>Subtotal produk</span><span id="checkoutSubtotal">Rp0</span></div>
       </div>
 
-      <div id="guestCheckoutPrompt" class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-[#104b32]">
-        <p class="font-extrabold">Silakan login atau daftar akun terlebih dahulu</p>
-        <p class="mt-1 text-xs leading-5 text-slate-600">Keranjang Anda tetap tersimpan. Setelah login, Anda akan diarahkan kembali untuk menyelesaikan checkout.</p>
-        <a href="akun.html?redirect=checkout" class="mt-3 inline-flex items-center justify-center rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-brand-600">
-          Login / Daftar Akun →
-        </a>
+      <div id="guestCheckoutPrompt" class="note mt-6">
+        <p class="t">Silakan login atau daftar akun terlebih dahulu</p>
+        <p class="s">Keranjang Anda tetap tersimpan. Setelah login, Anda akan diarahkan kembali untuk menyelesaikan checkout.</p>
+        <a href="akun.html?redirect=checkout" class="btn btn-primary btn-sm">Login / Daftar akun</a>
       </div>
 
-      <div id="loggedInCheckoutBox" class="mt-6 hidden rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-[#104b32]">
-        <p id="indexAccountInfo" class="font-bold"></p>
-        <p class="mt-1 text-xs text-slate-600">Lanjutkan ke halaman produk untuk melengkapi kurir dan menyimpan pesanan ke akun Anda.</p>
-        <a href="produk.html?openCart=true" class="mt-3 inline-flex items-center justify-center rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-brand-600">
-          Lanjutkan ke Form Checkout →
-        </a>
+      <div id="loggedInCheckoutBox" class="note mt-6 hidden">
+        <p id="indexAccountInfo" class="t"></p>
+        <p class="s">Lanjutkan ke halaman produk untuk melengkapi kurir dan menyimpan pesanan ke akun Anda.</p>
+        <a href="produk.html?openCart=true" class="btn btn-primary btn-sm">Lanjutkan ke form checkout</a>
       </div>
     </div>
   </div>
 
-  <footer class="border-t border-slate-100 bg-white">
-    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+  <footer class="foot">
+    <div class="foot-in">
       <div>
-        <a href="#beranda" class="text-lg font-extrabold tracking-wide text-slate-900">UMMU GHAZZAL <span class="text-brand-600">FROZENFOOD</span></a>
-        <p class="mt-3 max-w-sm text-sm leading-7 text-slate-500">Solusi Praktis Dapur Bunda. Teman praktis untuk menyiapkan hidangan lezat di rumah.</p>
+        <a href="#beranda" class="brand"><img src="logo-ummu-ghazzal.webp" alt=""/><span><b>UMMU GHAZZAL</b><small>FROZENFOOD</small></span></a>
+        <p class="tagline">Solusi Praktis Dapur Bunda. Teman praktis untuk menyiapkan hidangan lezat di rumah.</p>
       </div>
       <div>
-        <h3 class="font-extrabold text-slate-900">Informasi Toko</h3>
-        <ul class="mt-4 space-y-3 text-sm text-slate-500">
-          <li class="flex gap-2"><span>📍</span><span>Nipa - Nipa Antang, Makassar</span></li>
-          <li class="flex gap-2"><span>🕒</span><span>Setiap hari — Pukul 07.00 s/d 21.00</span></li>
-          <li class="flex gap-2"><span>☎️</span><a class="hover:text-brand-600" href="https://wa.me/6285161615329" target="_blank" rel="noopener">0851-6161-5329</a></li>
+        <h3>Informasi toko</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Nipa - Nipa Antang, Makassar</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Setiap hari — Pukul 07.00 s/d 21.00</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><a href="https://wa.me/6285161615329" target="_blank" rel="noopener">0851-6161-5329</a></li>
         </ul>
       </div>
       <div>
-        <h3 class="font-extrabold text-slate-900">Terhubung dengan Kami</h3>
-        <p class="mt-4 text-sm leading-7 text-slate-500">Untuk sementara, WhatsApp menjadi kanal pemesanan dan informasi toko.</p>
-        <a href="https://wa.me/6285161615329" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 font-bold text-brand-600 hover:text-brand-700">WhatsApp toko ↗</a>
+        <h3>Terhubung dengan kami</h3>
+        <p class="tagline" style="margin-top:14px">Untuk sementara, WhatsApp menjadi kanal pemesanan dan informasi toko.</p>
+        <a class="wa" href="https://wa.me/6285161615329" target="_blank" rel="noopener">WhatsApp toko ↗</a>
       </div>
     </div>
-    <div class="border-t border-slate-100 py-5 text-center text-xs text-slate-400">© <span id="year"></span> UMMU GHAZZAL FROZENFOOD. All rights reserved.</div>
+    <div class="copy">© <span id="year"></span> UMMU GHAZZAL FROZENFOOD. All rights reserved.</div>
   </footer>
 
   <script>
@@ -365,32 +513,46 @@ content="UMMU GHAZZAL">
         .limit(4);
 
       if (error) {
-        grid.innerHTML = '<div class="col-span-full rounded-xl border border-amber-200 bg-white p-6 text-center text-sm text-slate-500">Produk unggulan belum dapat dimuat. Silakan buka halaman katalog untuk melihat produk.</div>';
+        grid.innerHTML = '<div class="empty"><b>Produk unggulan belum dapat dimuat</b>Silakan buka halaman katalog untuk melihat produk.</div>';
         console.warn('Gagal memuat produk unggulan:', error.message);
         return;
       }
 
       window.homeFeaturedProducts = data || [];
       if (!data?.length) {
-        grid.innerHTML = '<div class="col-span-full rounded-xl border border-emerald-100 bg-white p-8 text-center"><p class="font-bold text-slate-700">Belum ada produk unggulan.</p><p class="mt-1 text-sm text-slate-500">Tandai produk sebagai “Unggulan” dari pengelolaan katalog agar tampil di beranda.</p><a href="produk.html" class="mt-4 inline-flex rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-bold text-white">Lihat Katalog</a></div>';
+        grid.innerHTML = '<div class="empty"><b>Belum ada produk unggulan.</b>Tandai produk sebagai “Unggulan” dari pengelolaan katalog agar tampil di beranda.<br><a href="produk.html" class="btn btn-primary btn-sm">Lihat katalog</a></div>';
         return;
       }
 
-      grid.innerHTML = data.map(p => `
-        <article class="overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-          <a href="produk.html" class="block">
-            <div class="relative aspect-square overflow-hidden bg-emerald-50">
-              <img src="${escapeHomeHtml(p.image_url || 'https://placehold.co/600x600/ecfdf5/104b32?text=UMMU+GHAZZAL')}" alt="${escapeHomeHtml(p.name)}" loading="lazy" class="h-full w-full object-cover"/>
-              <span class="absolute left-2 top-2 rounded bg-amber-400 px-2 py-1 text-[10px] font-extrabold text-amber-950">Produk Unggulan</span>
-            </div>
+      grid.innerHTML = data.map(p => {
+        const stock = Number(p.stock || 0);
+        const unit = escapeHomeHtml(p.unit || 'pcs');
+        const stockClass = stock <= 0 ? 'out' : (stock <= 5 ? 'low' : '');
+        const stockText = stock <= 0 ? 'Stok habis' : (stock <= 5 ? `Tersisa ${stock} ${unit}` : `Stok ${stock} ${unit}`);
+        return `
+        <article class="pcard">
+          <a href="produk.html" class="ph" aria-label="Lihat ${escapeHomeHtml(p.name)} di katalog">
+            <img src="${escapeHomeHtml(p.image_url || 'https://placehold.co/600x600/ecfdf5/104b32?text=UMMU+GHAZZAL')}" alt="${escapeHomeHtml(p.name)}" loading="lazy"/>
+            <span class="tag-gold">Unggulan</span>
           </a>
-          <div class="p-3 sm:p-4">
-            <h3 class="line-clamp-2 min-h-10 text-xs font-bold leading-5 text-slate-800 sm:text-sm">${escapeHomeHtml(p.name)}</h3>
-            <p class="mt-2 text-base font-extrabold text-brand-600 sm:text-lg">${rupiah(p.price)}</p>
-            <p class="mt-1 text-[11px] text-slate-500">Stok: ${Number(p.stock || 0)} ${escapeHomeHtml(p.unit || 'pcs')}</p>
-            <button type="button" data-home-add="${escapeHomeHtml(p.id)}" ${Number(p.stock || 0) <= 0 ? 'disabled' : ''} class="mt-3 w-full rounded-lg bg-brand-500 px-3 py-2.5 text-xs font-extrabold text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50">${Number(p.stock || 0) <= 0 ? 'Stok Habis' : '+ Keranjang'}</button>
+          <div class="pbody">
+            <h3 class="pname">${escapeHomeHtml(p.name)}</h3>
+            <div class="pprice">${rupiah(p.price)} <small>/ ${unit}</small></div>
+            <div class="pfoot">
+              <div class="stock ${stockClass}"><i></i>${stockText}</div>
+              <button type="button" data-home-add="${escapeHomeHtml(p.id)}" ${stock <= 0 ? 'disabled' : ''} class="padd">${stock <= 0 ? 'Stok habis' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Keranjang'}</button>
+            </div>
           </div>
-        </article>`).join('');
+        </article>`;
+      }).join('');
+      updateCartDisplay();
+    }
+
+    function bumpCartButton() {
+      const button = document.getElementById('cartButton');
+      button.classList.remove('bump');
+      void button.offsetWidth;
+      button.classList.add('bump');
     }
 
     function addHomeFeaturedToCart(productId) {
@@ -402,30 +564,66 @@ content="UMMU GHAZZAL">
       cart[productId] = (cart[productId] || 0) + 1;
       saveCart();
       updateCartDisplay();
-      const button = document.getElementById('cartButton');
-      button.classList.add('ring-4','ring-emerald-200');
-      setTimeout(() => button.classList.remove('ring-4','ring-emerald-200'), 500);
+      bumpCartButton();
     }
 
-    function updateCartDisplay() {
+    // Nama & harga produk di keranjang: dibaca (select saja) dari tabel products,
+    // karena keranjang bisa berisi produk non-unggulan dari halaman katalog.
+    const cartProductCache = {};
+    const cartLookupTried = new Set();
+    let cartLookupRunning = false;
+
+    function missingCartProductIds() {
+      (window.homeFeaturedProducts || []).forEach(p => { cartProductCache[p.id] = p; });
+      return Object.keys(cart).filter(id => !cartProductCache[id] && !cartLookupTried.has(id));
+    }
+
+    async function lookupCartProducts(ids) {
+      cartLookupRunning = true;
+      ids.forEach(id => cartLookupTried.add(id));
+      try {
+        const { data, error } = await supabaseClient.from('products').select('id,name,price,stock,unit').in('id', ids);
+        if (!error) (data || []).forEach(p => { cartProductCache[p.id] = p; });
+      } catch (err) {
+        console.warn('Gagal membaca produk keranjang:', err);
+      }
+      cartLookupRunning = false;
+      renderCart();
+    }
+
+    function renderCart() {
       const count = Object.values(cart).reduce((sum, qty) => sum + Number(qty || 0), 0);
       document.getElementById('cartCount').textContent = count;
       const entries = Object.entries(cart).filter(([, qty]) => Number(qty) > 0);
       document.getElementById('checkoutItems').innerHTML = entries.length
-        ? entries.map(([key, qty]) => `
-          <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3">
+        ? entries.map(([key, qty]) => {
+            const product = cartProductCache[key];
+            const name = product?.name || 'Memuat nama produk...';
+            const price = product ? `${rupiah(product.price)} × ${qty}` : `Jumlah: ${qty}`;
+            return `
+          <div class="crow">
             <div class="min-w-0">
-              <p class="font-bold text-slate-800">${escapeHomeHtml((window.homeFeaturedProducts || []).find(p => p.id === key)?.name || key)}</p>
-              <p class="text-xs text-slate-500">Jumlah: ${qty}</p>
+              <p class="nm">${escapeHomeHtml(name)}</p>
+              <p class="sb">${price}</p>
             </div>
-            <div class="flex shrink-0 items-center gap-2">
-              <button type="button" onclick="changeCartQty('${key.replace(/'/g, "\\'")}', -1)" class="grid h-8 w-8 place-items-center rounded-lg border bg-white font-bold">−</button>
-              <span class="w-5 text-center font-bold">${qty}</span>
-              <button type="button" onclick="changeCartQty('${key.replace(/'/g, "\\'")}', 1)" class="grid h-8 w-8 place-items-center rounded-lg border bg-white font-bold">+</button>
+            <div class="qty">
+              <button type="button" onclick="changeCartQty('${key.replace(/'/g, "\\'")}', -1)" class="qbtn" aria-label="Kurangi jumlah">−</button>
+              <b>${qty}</b>
+              <button type="button" onclick="changeCartQty('${key.replace(/'/g, "\\'")}', 1)" class="qbtn" aria-label="Tambah jumlah">+</button>
             </div>
-          </div>`).join('')
-        : '<p class="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">Keranjang masih kosong. Silakan pilih produk di halaman Produk.</p>';
-      document.getElementById('checkoutSubtotal').textContent = `${count} item`;
+          </div>`;
+          }).join('')
+        : '<p class="cart-empty">Keranjang masih kosong. Silakan pilih produk di halaman Produk.</p>';
+      const allKnown = entries.length && entries.every(([key]) => cartProductCache[key]);
+      document.getElementById('checkoutSubtotal').textContent = allKnown
+        ? rupiah(entries.reduce((sum, [key, qty]) => sum + Number(cartProductCache[key].price) * Number(qty), 0))
+        : `${count} item`;
+    }
+
+    function updateCartDisplay() {
+      renderCart();
+      const missing = missingCartProductIds();
+      if (missing.length && !cartLookupRunning) lookupCartProducts(missing);
     }
 
     function changeCartQty(key, change) {
@@ -460,6 +658,9 @@ content="UMMU GHAZZAL">
     document.getElementById('checkoutModal').addEventListener('click', event => {
       if (event.target.id === 'checkoutModal') closeCheckout();
     });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeCheckout();
+    });
 
     // Slideshow foto beranda: maksimal 4 gambar, berganti otomatis setiap 4,5 detik.
     (() => {
@@ -475,15 +676,11 @@ content="UMMU GHAZZAL">
       const show = index => {
         active = (index + slides.length) % slides.length;
         slides.forEach((img, i) => {
-          img.classList.toggle('opacity-100', i === active);
-          img.classList.toggle('opacity-0', i !== active);
+          img.classList.toggle('is-active', i === active);
           img.setAttribute('aria-hidden', String(i !== active));
         });
         dots.forEach((dot, i) => {
-          dot.classList.toggle('bg-white', i === active);
-          dot.classList.toggle('bg-white/50', i !== active);
-          dot.classList.toggle('ring-2', i === active);
-          dot.classList.toggle('ring-white/70', i === active);
+          dot.classList.toggle('active', i === active);
           dot.setAttribute('aria-current', i === active ? 'true' : 'false');
         });
       };
@@ -522,10 +719,11 @@ content="UMMU GHAZZAL">
     (async () => {
       loadHomeFeaturedProducts();
       const { data: { session } } = await supabaseClient.auth.getSession();
-      const navLink = document.getElementById('accountNavLink');
       if (session?.user) {
-        navLink.textContent = 'Akun Saya';
-        navLink.href = 'akun.html';
+        document.querySelectorAll('[data-account-link]').forEach(link => {
+          link.textContent = 'Akun Saya';
+          link.href = 'akun.html';
+        });
       }
       updateCartDisplay();
     })();
@@ -538,14 +736,8 @@ content="UMMU GHAZZAL">
       menuBtn.setAttribute('aria-expanded', String(!isHidden));
     });
     navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      if (window.innerWidth < 768) { navMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); }
+      if (window.innerWidth < 1024) { navMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); }
     }));
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
   <script>
 if ('serviceWorker' in navigator) {
