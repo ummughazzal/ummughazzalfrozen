@@ -128,7 +128,20 @@ header.sticky .nav-link:hover, header.sticky .nav-link[href*="produk"] { backgro
  .market-benefit:last-child { border-bottom:0; }
  #produk { padding-top:34px !important; }
 }
+/* Menghilangkan warna tombol menu saat kondisi normal */
+.nav-link,
+.nav-link.active,
+.nav-link[aria-current="page"] {
+    background: transparent !important;
+    box-shadow: none !important;
+}
 
+/* Warna hijau mint hanya saat kursor diarahkan */
+.nav-link:hover {
+    background: #E7F8EE !important;
+    color: #187A43 !important;
+    border-radius: 25px;
+}
   </style>
 </head>
 <body class="bg-white text-ink antialiased">
